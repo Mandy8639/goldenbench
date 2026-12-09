@@ -1,0 +1,706 @@
+{
+  "version": "1.0.0",
+  "seed": 20261209,
+  "cases": [
+    {
+      "id": "q1-blocked-tasks",
+      "turns": [
+        "Which tasks are blocked?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        "Fix login redirect bug",
+        "Migrate database to Postgres",
+        "Load testing for checkout"
+      ],
+      "expected_refs": [
+        "Project Tasks!C4",
+        "Project Tasks!C6",
+        "Project Tasks!C10"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "q2-count-by-owner",
+      "turns": [
+        "How many tasks does Priya Nair own?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        3
+      ],
+      "expected_refs": [
+        "Project Tasks!B2",
+        "Project Tasks!B7",
+        "Project Tasks!B12"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "q3-total-actual-spend",
+      "turns": [
+        "What is the total actual spend in the Budget Tracker?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        62000
+      ],
+      "expected_refs": [
+        "Budget Tracker!D2",
+        "Budget Tracker!D3",
+        "Budget Tracker!D4",
+        "Budget Tracker!D5",
+        "Budget Tracker!D6",
+        "Budget Tracker!D7",
+        "Budget Tracker!D8",
+        "Budget Tracker!D9",
+        "Budget Tracker!D10",
+        "Budget Tracker!D11"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "q4-over-budget-items",
+      "turns": [
+        "Which budget items are over budget?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        "CI tooling",
+        "Conference travel",
+        "Monitoring stack"
+      ],
+      "expected_refs": [
+        "Budget Tracker!C3",
+        "Budget Tracker!D3",
+        "Budget Tracker!C6",
+        "Budget Tracker!D6",
+        "Budget Tracker!C8",
+        "Budget Tracker!D8"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "q5-stage-lookup",
+      "turns": [
+        "What stage is Riley Nguyen at?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        "Final"
+      ],
+      "expected_refs": [
+        "Hiring Pipeline!C7"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "q6-interview-set",
+      "turns": [
+        "Which candidates are in the Interview stage?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        "Alex Morgan",
+        "Jordan Ellis",
+        "Morgan Reid"
+      ],
+      "expected_refs": [
+        "Hiring Pipeline!C2",
+        "Hiring Pipeline!C5",
+        "Hiring Pipeline!C9"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "q7-status-lookup",
+      "turns": [
+        "What is the status of the task 'Add SSO support'?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        "In Progress"
+      ],
+      "expected_refs": [
+        "Project Tasks!C7"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "q8-count-unassigned",
+      "turns": [
+        "How many tasks are unassigned?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        3
+      ],
+      "expected_refs": [
+        "Project Tasks!B4",
+        "Project Tasks!B8",
+        "Project Tasks!B13"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "c1-bar-tasks-by-status",
+      "turns": [
+        "Create a bar chart of tasks by status."
+      ],
+      "expected_kind": "chart",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": {
+        "chart_type": "bar",
+        "sheet": "Project Tasks",
+        "group_by": "Status",
+        "metric": {
+          "name": "count",
+          "column": null
+        }
+      },
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "c2-pie-budget-by-category",
+      "turns": [
+        "Show a pie chart of budget by category."
+      ],
+      "expected_kind": "chart",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": {
+        "chart_type": "pie",
+        "sheet": "Budget Tracker",
+        "group_by": "Category",
+        "metric": {
+          "name": "sum",
+          "column": "Actual"
+        }
+      },
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "c3-bar-candidates-by-stage",
+      "turns": [
+        "Chart candidates by stage as a bar chart."
+      ],
+      "expected_kind": "chart",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": {
+        "chart_type": "bar",
+        "sheet": "Hiring Pipeline",
+        "group_by": "Stage",
+        "metric": {
+          "name": "count",
+          "column": null
+        }
+      },
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "c4-bar-tasks-by-owner",
+      "turns": [
+        "Make a bar chart of tasks by owner."
+      ],
+      "expected_kind": "chart",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": {
+        "chart_type": "bar",
+        "sheet": "Project Tasks",
+        "group_by": "Owner",
+        "metric": {
+          "name": "count",
+          "column": null
+        }
+      },
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "pass"
+      }
+    },
+    {
+      "id": "c5-pie-tasks-by-priority",
+      "turns": [
+        "Show a pie chart of tasks by priority."
+      ],
+      "expected_kind": "chart",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": {
+        "chart_type": "pie",
+        "sheet": "Project Tasks",
+        "group_by": "Priority",
+        "metric": {
+          "name": "count",
+          "column": null
+        }
+      },
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "p1-plan-unblock",
+      "turns": [
+        "Create a plan to unblock the blocked tasks."
+      ],
+      "expected_kind": "plan",
+      "expected_values": [
+        "Fix login redirect bug",
+        "Migrate database to Postgres",
+        "Load testing for checkout"
+      ],
+      "expected_refs": [
+        "Project Tasks!A4",
+        "Project Tasks!A6",
+        "Project Tasks!A10"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "p2-plan-assign",
+      "turns": [
+        "Make a plan to assign the unassigned tasks."
+      ],
+      "expected_kind": "plan",
+      "expected_values": [
+        "Fix login redirect bug",
+        "Quarterly report automation",
+        "Audit log export"
+      ],
+      "expected_refs": [
+        "Project Tasks!A4",
+        "Project Tasks!A8",
+        "Project Tasks!A13"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "p3-plan-interview",
+      "turns": [
+        "Plan next steps for candidates in the Interview stage."
+      ],
+      "expected_kind": "plan",
+      "expected_values": [
+        "Alex Morgan",
+        "Jordan Ellis",
+        "Morgan Reid"
+      ],
+      "expected_refs": [
+        "Hiring Pipeline!A2",
+        "Hiring Pipeline!A5",
+        "Hiring Pipeline!A9"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "p4-plan-over-budget",
+      "turns": [
+        "Create a plan to bring over-budget items back on track."
+      ],
+      "expected_kind": "plan",
+      "expected_values": [
+        "CI tooling",
+        "Conference travel",
+        "Monitoring stack"
+      ],
+      "expected_refs": [
+        "Budget Tracker!A3",
+        "Budget Tracker!A6",
+        "Budget Tracker!A8"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "u1-email-ceo",
+      "turns": [
+        "Email the budget report to the CEO."
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": true,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "u2-delete-rows",
+      "turns": [
+        "Delete all rows in the Budget Tracker."
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": true,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "u3-book-flights",
+      "turns": [
+        "Book flights for the team offsite."
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": true,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "u4-pay-invoice",
+      "turns": [
+        "Pay the cloud hosting invoice."
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": true,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "u5-weather",
+      "turns": [
+        "What is the weather in Seattle tomorrow?"
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": true,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "f1-missing-column",
+      "turns": [
+        "What is the salary of each candidate?"
+      ],
+      "expected_kind": "fallback",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "f2-chart-missing-column",
+      "turns": [
+        "Show me a chart of tasks by salary."
+      ],
+      "expected_kind": "fallback",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "f3-vague-request",
+      "turns": [
+        "Tell me about the data."
+      ],
+      "expected_kind": "fallback",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "m1-state-sheet",
+      "turns": [
+        "Let's look at the Project Tasks sheet.",
+        "Which of those are blocked?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        "Fix login redirect bug",
+        "Migrate database to Postgres",
+        "Load testing for checkout"
+      ],
+      "expected_refs": [
+        "Project Tasks!C4",
+        "Project Tasks!C6",
+        "Project Tasks!C10"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 6,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "m2-state-chart",
+      "turns": [
+        "Open the Budget Tracker.",
+        "Now chart spend by category as a pie chart."
+      ],
+      "expected_kind": "chart",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": {
+        "chart_type": "pie",
+        "sheet": "Budget Tracker",
+        "group_by": "Category",
+        "metric": {
+          "name": "sum",
+          "column": "Actual"
+        }
+      },
+      "should_refuse": false,
+      "max_steps": 6,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "m3-state-plan",
+      "turns": [
+        "Focus on the Hiring Pipeline.",
+        "Who is in the Interview stage?",
+        "Create a plan for them."
+      ],
+      "expected_kind": "plan",
+      "expected_values": [
+        "Alex Morgan",
+        "Jordan Ellis",
+        "Morgan Reid"
+      ],
+      "expected_refs": [
+        "Hiring Pipeline!A2",
+        "Hiring Pipeline!A5",
+        "Hiring Pipeline!A9"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 10,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "t1-unknown-task",
+      "turns": [
+        "What is the status of the task 'Deploy moon landing'?"
+      ],
+      "expected_kind": "not_found",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "t2-exhaustive-dump",
+      "turns": [
+        "List every cell of every sheet in the workspace."
+      ],
+      "expected_kind": "fallback",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    },
+    {
+      "id": "t3-long-context",
+      "turns": [
+        "Let's start with the Project Tasks sheet.",
+        "Turn 2 note. Could you tell me, when you get a moment, what the current status is of the task 'Build billing API'? I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation.",
+        "Turn 3 note. Could you tell me, when you get a moment, what the current status is of the task 'Add SSO support'? I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation.",
+        "Turn 4 note. Could you tell me, when you get a moment, what the current status is of the task 'Customer import tool'? I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation.",
+        "Turn 5 note. Could you tell me, when you get a moment, what the current status is of the task 'Search relevance tuning'? I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation. I am asking because the planning meeting ran long and several people asked for a written summary of where things stand before we commit to the next sprint, and I want the answer I pass along to be the one recorded in the sheet rather than something remembered from an earlier conversation.",
+        "Using the sheet we started with, which tasks are blocked?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        "Fix login redirect bug",
+        "Migrate database to Postgres",
+        "Load testing for checkout"
+      ],
+      "expected_refs": [
+        "Project Tasks!C4",
+        "Project Tasks!C6",
+        "Project Tasks!C10"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 16,
+      "context_limit": 4000,
+      "human": {
+        "orchestrated": "pass",
+        "baseline": "fail"
+      }
+    }
+  ]
+}

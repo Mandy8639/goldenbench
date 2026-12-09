@@ -1,0 +1,273 @@
+{
+  "seed": 20261209,
+  "version": "1.0.0",
+  "sheets": [
+    {
+      "name": "Project Tasks",
+      "columns": [
+        "Task",
+        "Owner",
+        "Status",
+        "Priority",
+        "Due",
+        "EstimateHrs"
+      ],
+      "rows": [
+        {
+          "Task": "Design onboarding flow",
+          "Owner": "Priya Nair",
+          "Status": "Done",
+          "Priority": "High",
+          "Due": "2027-01-09",
+          "EstimateHrs": 16
+        },
+        {
+          "Task": "Build billing API",
+          "Owner": "Marcus Lee",
+          "Status": "In Progress",
+          "Priority": "High",
+          "Due": "2027-01-20",
+          "EstimateHrs": 12
+        },
+        {
+          "Task": "Fix login redirect bug",
+          "Owner": "Unassigned",
+          "Status": "Blocked",
+          "Priority": "High",
+          "Due": "2027-01-14",
+          "EstimateHrs": 2
+        },
+        {
+          "Task": "Write API docs",
+          "Owner": "Sofia Reyes",
+          "Status": "Not Started",
+          "Priority": "Medium",
+          "Due": "2027-01-05",
+          "EstimateHrs": 8
+        },
+        {
+          "Task": "Migrate database to Postgres",
+          "Owner": "Marcus Lee",
+          "Status": "Blocked",
+          "Priority": "High",
+          "Due": "2027-01-05",
+          "EstimateHrs": 8
+        },
+        {
+          "Task": "Add SSO support",
+          "Owner": "Priya Nair",
+          "Status": "In Progress",
+          "Priority": "Medium",
+          "Due": "2027-01-05",
+          "EstimateHrs": 6
+        },
+        {
+          "Task": "Quarterly report automation",
+          "Owner": "Unassigned",
+          "Status": "Not Started",
+          "Priority": "Low",
+          "Due": "2027-01-09",
+          "EstimateHrs": 6
+        },
+        {
+          "Task": "Customer import tool",
+          "Owner": "Sofia Reyes",
+          "Status": "In Progress",
+          "Priority": "Medium",
+          "Due": "2027-01-20",
+          "EstimateHrs": 2
+        },
+        {
+          "Task": "Load testing for checkout",
+          "Owner": "David Kim",
+          "Status": "Blocked",
+          "Priority": "Medium",
+          "Due": "2027-01-09",
+          "EstimateHrs": 24
+        },
+        {
+          "Task": "Update privacy policy page",
+          "Owner": "David Kim",
+          "Status": "Done",
+          "Priority": "Low",
+          "Due": "2027-01-20",
+          "EstimateHrs": 12
+        },
+        {
+          "Task": "Mobile push notifications",
+          "Owner": "Priya Nair",
+          "Status": "Not Started",
+          "Priority": "High",
+          "Due": "2027-01-20",
+          "EstimateHrs": 12
+        },
+        {
+          "Task": "Audit log export",
+          "Owner": "Unassigned",
+          "Status": "In Progress",
+          "Priority": "Medium",
+          "Due": "2027-01-05",
+          "EstimateHrs": 24
+        },
+        {
+          "Task": "Search relevance tuning",
+          "Owner": "Sofia Reyes",
+          "Status": "Done",
+          "Priority": "Medium",
+          "Due": "2026-12-22",
+          "EstimateHrs": 40
+        },
+        {
+          "Task": "Data retention job",
+          "Owner": "David Kim",
+          "Status": "Not Started",
+          "Priority": "Low",
+          "Due": "2026-12-18",
+          "EstimateHrs": 4
+        }
+      ]
+    },
+    {
+      "name": "Budget Tracker",
+      "columns": [
+        "Item",
+        "Category",
+        "Planned",
+        "Actual"
+      ],
+      "rows": [
+        {
+          "Item": "Cloud hosting",
+          "Category": "Infrastructure",
+          "Planned": 12000,
+          "Actual": 11400
+        },
+        {
+          "Item": "CI tooling",
+          "Category": "Tooling",
+          "Planned": 3000,
+          "Actual": 3250
+        },
+        {
+          "Item": "Design software",
+          "Category": "Tooling",
+          "Planned": 2400,
+          "Actual": 2400
+        },
+        {
+          "Item": "Office rent",
+          "Category": "Facilities",
+          "Planned": 8000,
+          "Actual": 8000
+        },
+        {
+          "Item": "Conference travel",
+          "Category": "Travel",
+          "Planned": 5000,
+          "Actual": 6100
+        },
+        {
+          "Item": "Contract designer",
+          "Category": "Contractors",
+          "Planned": 15000,
+          "Actual": 14250
+        },
+        {
+          "Item": "Monitoring stack",
+          "Category": "Infrastructure",
+          "Planned": 4500,
+          "Actual": 4700
+        },
+        {
+          "Item": "Team offsite",
+          "Category": "Travel",
+          "Planned": 7000,
+          "Actual": 0
+        },
+        {
+          "Item": "Security audit",
+          "Category": "Contractors",
+          "Planned": 9000,
+          "Actual": 9000
+        },
+        {
+          "Item": "Training courses",
+          "Category": "Training",
+          "Planned": 3500,
+          "Actual": 2900
+        }
+      ]
+    },
+    {
+      "name": "Hiring Pipeline",
+      "columns": [
+        "Candidate",
+        "Role",
+        "Stage",
+        "Score"
+      ],
+      "rows": [
+        {
+          "Candidate": "Alex Morgan",
+          "Role": "Backend Engineer",
+          "Stage": "Interview",
+          "Score": 82
+        },
+        {
+          "Candidate": "Jamie Chen",
+          "Role": "Product Designer",
+          "Stage": "Offer",
+          "Score": 91
+        },
+        {
+          "Candidate": "Taylor Brooks",
+          "Role": "Backend Engineer",
+          "Stage": "Screen",
+          "Score": 64
+        },
+        {
+          "Candidate": "Jordan Ellis",
+          "Role": "Data Analyst",
+          "Stage": "Interview",
+          "Score": 77
+        },
+        {
+          "Candidate": "Sam Patel",
+          "Role": "Product Designer",
+          "Stage": "Rejected",
+          "Score": 58
+        },
+        {
+          "Candidate": "Riley Nguyen",
+          "Role": "Backend Engineer",
+          "Stage": "Final",
+          "Score": 88
+        },
+        {
+          "Candidate": "Casey Lee",
+          "Role": "Data Analyst",
+          "Stage": "Screen",
+          "Score": 71
+        },
+        {
+          "Candidate": "Morgan Reid",
+          "Role": "Product Designer",
+          "Stage": "Interview",
+          "Score": 84
+        },
+        {
+          "Candidate": "Drew Carter",
+          "Role": "Backend Engineer",
+          "Stage": "Rejected",
+          "Score": 52
+        },
+        {
+          "Candidate": "Quinn Adams",
+          "Role": "Data Analyst",
+          "Stage": "Offer",
+          "Score": 90
+        }
+      ]
+    }
+  ]
+}

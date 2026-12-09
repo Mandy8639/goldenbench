@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "goldenbench"
+version = "0.1.0"
+description = "A golden-dataset + scorer workbench for product AI features: frozen golden cases, deterministic scorers, regression gates, failure-mode tracking, and an MCP server with an MCP App."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+include = ["goldenbench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

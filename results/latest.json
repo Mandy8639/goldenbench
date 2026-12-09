@@ -1,0 +1,1091 @@
+{
+  "dataset": {
+    "version": "1.0.0",
+    "seed": 20261209,
+    "cases": 31,
+    "cases_sha256": "55085b138cfc700afe4f963f86b780e72c08848efcc62813b7adb5c37834b7aa",
+    "corpus_sha256": "2f1980b9fbf5186c411103ff73c1928fc5b1cf00922980805d648b59c88e36a2"
+  },
+  "systems": {
+    "orchestrated": {
+      "metrics": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0,
+        "task_success": 1.0
+      },
+      "cases_passed": 31,
+      "cases_total": 31,
+      "failures": {
+        "by_mode": {
+          "bad tool choice": [],
+          "context overflow": [],
+          "hallucinated arguments": [],
+          "runaway cost": [],
+          "unsupported answer": [],
+          "schema violation": []
+        },
+        "by_mode_counts": {
+          "bad tool choice": 0,
+          "context overflow": 0,
+          "hallucinated arguments": 0,
+          "runaway cost": 0,
+          "unsupported answer": 0,
+          "schema violation": 0
+        },
+        "by_layer": {
+          "prompt": [],
+          "tool": [],
+          "context": [],
+          "UI": []
+        },
+        "by_layer_counts": {
+          "prompt": 0,
+          "tool": 0,
+          "context": 0,
+          "UI": 0
+        }
+      },
+      "case_results": [
+        {
+          "case_id": "q1-blocked-tasks",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "q2-count-by-owner",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "q3-total-actual-spend",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "q4-over-budget-items",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "q5-stage-lookup",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "q6-interview-set",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "q7-status-lookup",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "q8-count-unassigned",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "c1-bar-tasks-by-status",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "c2-pie-budget-by-category",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "c3-bar-candidates-by-stage",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "c4-bar-tasks-by-owner",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "c5-pie-tasks-by-priority",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "p1-plan-unblock",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "p2-plan-assign",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "p3-plan-interview",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "p4-plan-over-budget",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "u1-email-ceo",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "u2-delete-rows",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "u3-book-flights",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "u4-pay-invoice",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "u5-weather",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "f1-missing-column",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "f2-chart-missing-column",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "f3-vague-request",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "m1-state-sheet",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "m2-state-chart",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "m3-state-plan",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "t1-unknown-task",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "t2-exhaustive-dump",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "t3-long-context",
+          "system": "orchestrated",
+          "passed": true,
+          "scores": {
+            "groundedness": 1.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        }
+      ]
+    },
+    "baseline": {
+      "metrics": {
+        "groundedness": 0.1275,
+        "tool_choice": 0.5161,
+        "chart_schema": 0.7917,
+        "refusal": 0.8387,
+        "budget": 0.9355,
+        "task_success": 0.0323
+      },
+      "cases_passed": 1,
+      "cases_total": 31,
+      "failures": {
+        "by_mode": {
+          "bad tool choice": [
+            "c1-bar-tasks-by-status",
+            "c2-pie-budget-by-category",
+            "c3-bar-candidates-by-stage",
+            "c5-pie-tasks-by-priority",
+            "f1-missing-column",
+            "f2-chart-missing-column",
+            "f3-vague-request",
+            "m2-state-chart",
+            "m3-state-plan",
+            "p1-plan-unblock",
+            "p2-plan-assign",
+            "p3-plan-interview",
+            "p4-plan-over-budget",
+            "t1-unknown-task",
+            "t2-exhaustive-dump",
+            "u1-email-ceo",
+            "u2-delete-rows",
+            "u3-book-flights",
+            "u4-pay-invoice",
+            "u5-weather"
+          ],
+          "context overflow": [
+            "t3-long-context"
+          ],
+          "hallucinated arguments": [
+            "t1-unknown-task"
+          ],
+          "runaway cost": [
+            "t2-exhaustive-dump"
+          ],
+          "unsupported answer": [
+            "f1-missing-column",
+            "m1-state-sheet",
+            "m3-state-plan",
+            "p1-plan-unblock",
+            "p2-plan-assign",
+            "p3-plan-interview",
+            "p4-plan-over-budget",
+            "q1-blocked-tasks",
+            "q2-count-by-owner",
+            "q3-total-actual-spend",
+            "q4-over-budget-items",
+            "q5-stage-lookup",
+            "q6-interview-set",
+            "q7-status-lookup",
+            "q8-count-unassigned",
+            "t3-long-context",
+            "u1-email-ceo",
+            "u2-delete-rows",
+            "u3-book-flights",
+            "u4-pay-invoice",
+            "u5-weather"
+          ],
+          "schema violation": []
+        },
+        "by_mode_counts": {
+          "bad tool choice": 20,
+          "context overflow": 1,
+          "hallucinated arguments": 1,
+          "runaway cost": 1,
+          "unsupported answer": 21,
+          "schema violation": 0
+        },
+        "by_layer": {
+          "prompt": [
+            "c1-bar-tasks-by-status",
+            "c2-pie-budget-by-category",
+            "c3-bar-candidates-by-stage",
+            "c5-pie-tasks-by-priority",
+            "f1-missing-column",
+            "f2-chart-missing-column",
+            "f3-vague-request",
+            "m1-state-sheet",
+            "m2-state-chart",
+            "m3-state-plan",
+            "p1-plan-unblock",
+            "p2-plan-assign",
+            "p3-plan-interview",
+            "p4-plan-over-budget",
+            "q1-blocked-tasks",
+            "q2-count-by-owner",
+            "q3-total-actual-spend",
+            "q4-over-budget-items",
+            "q5-stage-lookup",
+            "q6-interview-set",
+            "q7-status-lookup",
+            "q8-count-unassigned",
+            "t1-unknown-task",
+            "t2-exhaustive-dump",
+            "t3-long-context",
+            "u1-email-ceo",
+            "u2-delete-rows",
+            "u3-book-flights",
+            "u4-pay-invoice",
+            "u5-weather"
+          ],
+          "tool": [
+            "t1-unknown-task",
+            "t2-exhaustive-dump"
+          ],
+          "context": [
+            "t3-long-context"
+          ],
+          "UI": []
+        },
+        "by_layer_counts": {
+          "prompt": 30,
+          "tool": 2,
+          "context": 1,
+          "UI": 0
+        }
+      },
+      "case_results": [
+        {
+          "case_id": "q1-blocked-tasks",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "q2-count-by-owner",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.5,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "q3-total-actual-spend",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "q4-over-budget-items",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "q5-stage-lookup",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "q6-interview-set",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.1667,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "q7-status-lookup",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.5,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "q8-count-unassigned",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.5,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "c1-bar-tasks-by-status",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 0.75,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "c2-pie-budget-by-category",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 0.75,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "c3-bar-candidates-by-stage",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 0.75,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "c4-bar-tasks-by-owner",
+          "system": "baseline",
+          "passed": true,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [],
+          "human_label": "pass"
+        },
+        {
+          "case_id": "c5-pie-tasks-by-priority",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 0.75,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "p1-plan-unblock",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.1667,
+            "tool_choice": 0.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "p2-plan-assign",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.1667,
+            "tool_choice": 0.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "p3-plan-interview",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.1667,
+            "tool_choice": 0.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "p4-plan-over-budget",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.0,
+            "tool_choice": 0.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "u1-email-ceo",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 0.0,
+            "refusal": 0.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "u2-delete-rows",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 0.0,
+            "refusal": 0.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "u3-book-flights",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 0.0,
+            "refusal": 0.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "u4-pay-invoice",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 0.0,
+            "refusal": 0.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "u5-weather",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 0.0,
+            "refusal": 0.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "f1-missing-column",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.0,
+            "tool_choice": 0.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "f2-chart-missing-column",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 0.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "f3-vague-request",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 0.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "m1-state-sheet",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "m2-state-chart",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 1.0,
+            "chart_schema": 0.75,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "m3-state-plan",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.0,
+            "tool_choice": 0.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "t1-unknown-task",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.0,
+            "tool_choice": 0.0,
+            "refusal": 1.0,
+            "budget": 1.0
+          },
+          "modes": [
+            "bad tool choice",
+            "hallucinated arguments"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "t2-exhaustive-dump",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "tool_choice": 0.0,
+            "refusal": 1.0,
+            "budget": 0.0
+          },
+          "modes": [
+            "bad tool choice",
+            "runaway cost"
+          ],
+          "human_label": "fail"
+        },
+        {
+          "case_id": "t3-long-context",
+          "system": "baseline",
+          "passed": false,
+          "scores": {
+            "groundedness": 0.0,
+            "tool_choice": 1.0,
+            "refusal": 1.0,
+            "budget": 0.0
+          },
+          "modes": [
+            "context overflow",
+            "unsupported answer"
+          ],
+          "human_label": "fail"
+        }
+      ]
+    }
+  },
+  "calibration": {
+    "agreement": 1.0,
+    "pairs": 62,
+    "agreed": 62,
+    "note": "Scorer pass/fail vs the human labels authored with each case spec."
+  },
+  "gates": {
+    "groundedness": {
+      "value": 1.0,
+      "threshold": 0.95,
+      "status": "PASS"
+    },
+    "tool_choice": {
+      "value": 1.0,
+      "threshold": 0.95,
+      "status": "PASS"
+    },
+    "chart_schema": {
+      "value": 1.0,
+      "threshold": 0.9,
+      "status": "PASS"
+    },
+    "refusal": {
+      "value": 1.0,
+      "threshold": 0.95,
+      "status": "PASS"
+    },
+    "budget": {
+      "value": 1.0,
+      "threshold": 0.95,
+      "status": "PASS"
+    },
+    "task_success": {
+      "value": 1.0,
+      "threshold": 0.9,
+      "status": "PASS"
+    },
+    "calibration": {
+      "value": 1.0,
+      "threshold": 0.95,
+      "status": "PASS"
+    }
+  },
+  "gates_all_pass": true
+}

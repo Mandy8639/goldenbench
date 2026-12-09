@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>goldenbench - frozen eval dashboard</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 24px auto;
+         max-width: 880px; padding: 0 16px; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; margin-top: 28px; }
+  table { border-collapse: collapse; margin: 10px 0; width: 100%; }
+  td, th { border: 1px solid #d0d0d0; padding: 6px 10px; text-align: left; font-size: 14px; }
+  th { background: #f4f4f4; }
+  .pass { color: #137333; font-weight: 600; } .fail { color: #b3261e; font-weight: 600; }
+  .muted { color: #666; font-size: 13px; }
+  code { background: #f4f4f4; padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>goldenbench: golden-dataset + scorer workbench</h1>
+<p class="muted">Frozen eval results for a deterministic work-management assistant
+(orchestrated router + sub-agents) against a naive single-shot baseline, on the
+same golden cases with the same deterministic scorers. This page renders only
+frozen data from <code>results.json</code>; no backend is involved.</p>
+<p id="dataset" class="muted">Loading frozen results...</p>
+
+<h2>Metrics: orchestrated vs baseline</h2>
+<table id="metrics"><tr><th>Metric</th><th>Orchestrated</th><th>Baseline</th></tr></table>
+
+<h2>Regression gates (orchestrated system)</h2>
+<table id="gates"><tr><th>Gate</th><th>Value</th><th>Threshold</th><th>Status</th></tr></table>
+
+<h2>Baseline failure modes</h2>
+<table id="modes"><tr><th>Failure mode</th><th>Cases</th><th>Likely fix layer</th></tr></table>
+
+<h2>Failures by fix layer (baseline)</h2>
+<table id="layers"><tr><th>Fix layer</th><th>Case-mode tags</th></tr></table>
+
+<p class="muted">Calibration: scorer pass/fail agreed with the human labels
+authored with each case spec in <span id="calib"></span> of cases.
+Corpus and cases are sha256 hash-locked; the eval refuses to run on a mismatch.
+See the repository README for architecture, the MCP server and MCP App, and
+honest limitations.</p>
+
+<script>
+fetch('results.json').then(r => r.json()).then(data => {
+  const d = data.dataset;
+  document.getElementById('dataset').textContent =
+    'Dataset v' + d.version + ' - seed ' + d.seed + ' - ' + d.cases + ' cases - ' +
+    'cases sha256 ' + d.cases_sha256.slice(0, 16) + '... - corpus sha256 ' +
+    d.corpus_sha256.slice(0, 16) + '...';
+  const orch = data.systems.orchestrated.metrics, base = data.systems.baseline.metrics;
+  const names = ['task_success', 'groundedness', 'tool_choice', 'chart_schema', 'refusal', 'budget'];
+  const mt = document.getElementById('metrics');
+  names.forEach(n => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + n + '</td><td>' + orch[n].toFixed(4) + '</td><td>' + base[n].toFixed(4) + '</td>';
+    mt.appendChild(tr);
+  });
+  const gt = document.getElementById('gates');
+  Object.entries(data.gates).forEach(([name, g]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + name + '</td><td>' + g.value.toFixed(4) + '</td><td>' +
+      g.threshold.toFixed(2) + '</td><td class="' + (g.status === 'PASS' ? 'pass' : 'fail') +
+      '">' + g.status + '</td>';
+    gt.appendChild(tr);
+  });
+  const layerOf = {'bad tool choice': 'prompt', 'context overflow': 'context',
+    'hallucinated arguments': 'tool', 'runaway cost': 'tool',
+    'unsupported answer': 'prompt', 'schema violation': 'tool'};
+  const modes = data.systems.baseline.failures.by_mode_counts;
+  const ft = document.getElementById('modes');
+  Object.entries(modes).forEach(([mode, count]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + mode + '</td><td>' + count + '</td><td>' + layerOf[mode] + '</td>';
+    ft.appendChild(tr);
+  });
+  const layers = data.systems.baseline.failures.by_layer_counts;
+  const lt = document.getElementById('layers');
+  Object.entries(layers).forEach(([layer, count]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + layer + '</td><td>' + count + '</td>';
+    lt.appendChild(tr);
+  });
+  document.getElementById('calib').textContent =
+    data.calibration.agreed + '/' + data.calibration.pairs;
+}).catch(err => {
+  document.getElementById('dataset').textContent = 'Could not load results.json: ' + err;
+});
+</script>
+</body>
+</html>
