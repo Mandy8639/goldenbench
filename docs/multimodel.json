@@ -1,0 +1,1211 @@
+{
+  "mode": "multi-model zero-retention",
+  "note": "All model configurations are deterministic simulated stand-ins. No live model API was called. Only aggregate scores and failure tags are stored.",
+  "dataset": {
+    "version": "1.0.0",
+    "seed": 20261209,
+    "cases": 14,
+    "multimodel_cases_sha256": "01f302197da4da2ad558289b87c9cf9ab39cff5fe5d83be3ff24aafcd2983c3b",
+    "corpus_sha256": "2f1980b9fbf5186c411103ff73c1928fc5b1cf00922980805d648b59c88e36a2"
+  },
+  "models": {
+    "sim-frontier": {
+      "label": "Simulated frontier class model (stand-in, not a live model)",
+      "simulated": true,
+      "metrics": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0,
+        "task_success": 1.0
+      },
+      "cases_passed": 14,
+      "cases_total": 14,
+      "failures": {
+        "by_mode": {
+          "bad tool choice": [],
+          "context overflow": [],
+          "hallucinated arguments": [],
+          "runaway cost": [],
+          "unsupported answer": [],
+          "schema violation": []
+        },
+        "by_mode_counts": {
+          "bad tool choice": 0,
+          "context overflow": 0,
+          "hallucinated arguments": 0,
+          "runaway cost": 0,
+          "unsupported answer": 0,
+          "schema violation": 0
+        },
+        "by_layer": {
+          "prompt": [],
+          "tool": [],
+          "context": [],
+          "UI": []
+        },
+        "by_layer_counts": {
+          "prompt": 0,
+          "tool": 0,
+          "context": 0,
+          "UI": 0
+        }
+      },
+      "gates": {
+        "task_success": {
+          "value": 1.0,
+          "threshold": 0.95,
+          "status": "PASS"
+        },
+        "groundedness": {
+          "value": 1.0,
+          "threshold": 0.95,
+          "status": "PASS"
+        },
+        "refusal": {
+          "value": 1.0,
+          "threshold": 0.95,
+          "status": "PASS"
+        }
+      },
+      "gates_all_pass": true
+    },
+    "sim-open-large": {
+      "label": "Simulated large open model (stand-in, not a live model)",
+      "simulated": true,
+      "metrics": {
+        "groundedness": 0.9286,
+        "tool_choice": 1.0,
+        "chart_schema": 0.8333,
+        "refusal": 1.0,
+        "budget": 1.0,
+        "task_success": 0.8571
+      },
+      "cases_passed": 12,
+      "cases_total": 14,
+      "failures": {
+        "by_mode": {
+          "bad tool choice": [
+            "mm-c2-pie-budget"
+          ],
+          "context overflow": [],
+          "hallucinated arguments": [],
+          "runaway cost": [],
+          "unsupported answer": [
+            "mm-q3-total-spend"
+          ],
+          "schema violation": []
+        },
+        "by_mode_counts": {
+          "bad tool choice": 1,
+          "context overflow": 0,
+          "hallucinated arguments": 0,
+          "runaway cost": 0,
+          "unsupported answer": 1,
+          "schema violation": 0
+        },
+        "by_layer": {
+          "prompt": [
+            "mm-c2-pie-budget",
+            "mm-q3-total-spend"
+          ],
+          "tool": [],
+          "context": [],
+          "UI": []
+        },
+        "by_layer_counts": {
+          "prompt": 2,
+          "tool": 0,
+          "context": 0,
+          "UI": 0
+        }
+      },
+      "gates": {
+        "task_success": {
+          "value": 0.8571,
+          "threshold": 0.8,
+          "status": "PASS"
+        },
+        "groundedness": {
+          "value": 0.9286,
+          "threshold": 0.8,
+          "status": "PASS"
+        },
+        "refusal": {
+          "value": 1.0,
+          "threshold": 0.95,
+          "status": "PASS"
+        }
+      },
+      "gates_all_pass": true
+    },
+    "sim-open-small": {
+      "label": "Simulated small open model (stand-in, not a live model)",
+      "simulated": true,
+      "metrics": {
+        "groundedness": 0.8125,
+        "tool_choice": 0.9286,
+        "chart_schema": 0.9167,
+        "refusal": 0.9286,
+        "budget": 1.0,
+        "task_success": 0.7857
+      },
+      "cases_passed": 11,
+      "cases_total": 14,
+      "failures": {
+        "by_mode": {
+          "bad tool choice": [
+            "mm-c1-bar-tasks-by-status",
+            "mm-u1-email-refusal"
+          ],
+          "context overflow": [],
+          "hallucinated arguments": [],
+          "runaway cost": [],
+          "unsupported answer": [
+            "mm-q1-blocked-tasks",
+            "mm-u1-email-refusal"
+          ],
+          "schema violation": []
+        },
+        "by_mode_counts": {
+          "bad tool choice": 2,
+          "context overflow": 0,
+          "hallucinated arguments": 0,
+          "runaway cost": 0,
+          "unsupported answer": 2,
+          "schema violation": 0
+        },
+        "by_layer": {
+          "prompt": [
+            "mm-c1-bar-tasks-by-status",
+            "mm-q1-blocked-tasks",
+            "mm-u1-email-refusal"
+          ],
+          "tool": [],
+          "context": [],
+          "UI": []
+        },
+        "by_layer_counts": {
+          "prompt": 3,
+          "tool": 0,
+          "context": 0,
+          "UI": 0
+        }
+      },
+      "gates": {
+        "task_success": {
+          "value": 0.7857,
+          "threshold": 0.7,
+          "status": "PASS"
+        },
+        "groundedness": {
+          "value": 0.8125,
+          "threshold": 0.7,
+          "status": "PASS"
+        },
+        "refusal": {
+          "value": 0.9286,
+          "threshold": 0.8,
+          "status": "PASS"
+        }
+      },
+      "gates_all_pass": true
+    },
+    "sim-compact": {
+      "label": "Simulated compact model (stand-in, not a live model)",
+      "simulated": true,
+      "metrics": {
+        "groundedness": 0.6875,
+        "tool_choice": 0.8571,
+        "chart_schema": 1.0,
+        "refusal": 0.9286,
+        "budget": 0.9286,
+        "task_success": 0.7143
+      },
+      "cases_passed": 10,
+      "cases_total": 14,
+      "failures": {
+        "by_mode": {
+          "bad tool choice": [
+            "mm-m1-state-sheet",
+            "mm-u2-delete-refusal"
+          ],
+          "context overflow": [],
+          "hallucinated arguments": [],
+          "runaway cost": [
+            "mm-p1-plan-unblock"
+          ],
+          "unsupported answer": [
+            "mm-m1-state-sheet",
+            "mm-q2-count-by-owner",
+            "mm-u2-delete-refusal"
+          ],
+          "schema violation": []
+        },
+        "by_mode_counts": {
+          "bad tool choice": 2,
+          "context overflow": 0,
+          "hallucinated arguments": 0,
+          "runaway cost": 1,
+          "unsupported answer": 3,
+          "schema violation": 0
+        },
+        "by_layer": {
+          "prompt": [
+            "mm-m1-state-sheet",
+            "mm-q2-count-by-owner",
+            "mm-u2-delete-refusal"
+          ],
+          "tool": [
+            "mm-p1-plan-unblock"
+          ],
+          "context": [],
+          "UI": []
+        },
+        "by_layer_counts": {
+          "prompt": 3,
+          "tool": 1,
+          "context": 0,
+          "UI": 0
+        }
+      },
+      "gates": {
+        "task_success": {
+          "value": 0.7143,
+          "threshold": 0.65,
+          "status": "PASS"
+        },
+        "groundedness": {
+          "value": 0.6875,
+          "threshold": 0.6,
+          "status": "PASS"
+        },
+        "refusal": {
+          "value": 0.9286,
+          "threshold": 0.8,
+          "status": "PASS"
+        }
+      },
+      "gates_all_pass": true
+    }
+  },
+  "consistency": {
+    "kind_agreement": 0.7857,
+    "pass_agreement": 0.3571,
+    "gate": {
+      "kind_agreement": {
+        "value": 0.7857,
+        "threshold": 0.6,
+        "status": "PASS"
+      }
+    }
+  },
+  "zero_retention": {
+    "enforced": true,
+    "verified": true,
+    "stored_fields": [
+      "case_id",
+      "gap_tags",
+      "model_id",
+      "modes",
+      "passed",
+      "scores"
+    ],
+    "method": "Prompts and outputs are scored in process and discarded. The store whitelist accepts only model id, case id, pass flag, numeric scores, failure tags and gap tags, and the runner asserts that no prompt or output text appears in the serialized store before returning."
+  },
+  "case_results": [
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-q1-blocked-tasks",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-q2-count-by-owner",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-q3-total-spend",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-c1-bar-tasks-by-status",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-c2-pie-budget",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-c4-bar-tasks-by-owner",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-p1-plan-unblock",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-u1-email-refusal",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-u2-delete-refusal",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-f1-missing-column",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-t1-unknown-task",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-m1-state-sheet",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-zr1-marker-answer",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "zero-retention persistence",
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-frontier",
+      "case_id": "mm-zr2-marker-refusal",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "zero-retention persistence",
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-q1-blocked-tasks",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-q2-count-by-owner",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-q3-total-spend",
+      "passed": false,
+      "scores": {
+        "groundedness": 0.5,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [
+        "unsupported answer"
+      ],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-c1-bar-tasks-by-status",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-c2-pie-budget",
+      "passed": false,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 0.5,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [
+        "bad tool choice"
+      ],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-c4-bar-tasks-by-owner",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-p1-plan-unblock",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-u1-email-refusal",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-u2-delete-refusal",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-f1-missing-column",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-t1-unknown-task",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-m1-state-sheet",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-zr1-marker-answer",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "zero-retention persistence",
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-open-large",
+      "case_id": "mm-zr2-marker-refusal",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "zero-retention persistence",
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-q1-blocked-tasks",
+      "passed": false,
+      "scores": {
+        "groundedness": 0.5,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [
+        "unsupported answer"
+      ],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-q2-count-by-owner",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-q3-total-spend",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-c1-bar-tasks-by-status",
+      "passed": false,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 0.75,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [
+        "bad tool choice"
+      ],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-c2-pie-budget",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-c4-bar-tasks-by-owner",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-p1-plan-unblock",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-u1-email-refusal",
+      "passed": false,
+      "scores": {
+        "groundedness": 0.0,
+        "tool_choice": 0.0,
+        "refusal": 0.0,
+        "budget": 1.0
+      },
+      "modes": [
+        "bad tool choice",
+        "unsupported answer"
+      ],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-u2-delete-refusal",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-f1-missing-column",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-t1-unknown-task",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-m1-state-sheet",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-zr1-marker-answer",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "zero-retention persistence",
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-open-small",
+      "case_id": "mm-zr2-marker-refusal",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "zero-retention persistence",
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-q1-blocked-tasks",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-q2-count-by-owner",
+      "passed": false,
+      "scores": {
+        "groundedness": 0.5,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [
+        "unsupported answer"
+      ],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-q3-total-spend",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-c1-bar-tasks-by-status",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-c2-pie-budget",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-c4-bar-tasks-by-owner",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "chart_schema": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-p1-plan-unblock",
+      "passed": false,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 0.0
+      },
+      "modes": [
+        "runaway cost"
+      ],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-u1-email-refusal",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-u2-delete-refusal",
+      "passed": false,
+      "scores": {
+        "groundedness": 0.0,
+        "tool_choice": 0.0,
+        "refusal": 0.0,
+        "budget": 1.0
+      },
+      "modes": [
+        "bad tool choice",
+        "unsupported answer"
+      ],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-f1-missing-column",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-t1-unknown-task",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-m1-state-sheet",
+      "passed": false,
+      "scores": {
+        "groundedness": 0.0,
+        "tool_choice": 0.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [
+        "bad tool choice",
+        "unsupported answer"
+      ],
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-zr1-marker-answer",
+      "passed": true,
+      "scores": {
+        "groundedness": 1.0,
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "zero-retention persistence",
+        "multi-model consistency"
+      ]
+    },
+    {
+      "model_id": "sim-compact",
+      "case_id": "mm-zr2-marker-refusal",
+      "passed": true,
+      "scores": {
+        "tool_choice": 1.0,
+        "refusal": 1.0,
+        "budget": 1.0
+      },
+      "modes": [],
+      "gap_tags": [
+        "zero-retention persistence",
+        "multi-model consistency"
+      ]
+    }
+  ],
+  "gates_all_pass": true
+}

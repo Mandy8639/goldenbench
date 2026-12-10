@@ -12,6 +12,8 @@ Tools:
   run_eval            run the frozen eval and return the summary
   get_failure_report  failures grouped by mode and fix layer, per system
   get_eval_dashboard  summary payload for the MCP App
+  run_multimodel_eval run the multi-model zero-retention eval
+  get_multimodel_report  per-model scores, consistency and gates only
 
 Run: python -m goldenbench.mcp_server
 """
@@ -21,6 +23,7 @@ from pathlib import Path
 
 from .app_html import render_app_html
 from .evaluate import RESULTS_PATH, run_eval, verify_hashes
+from .multimodel import MM_RESULTS_PATH, run_multimodel_eval
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES_PATH = ROOT / "eval" / "cases.json"
@@ -46,6 +49,12 @@ TOOLS = [
      "description": "Eval summary rendered by the goldenbench MCP App (ui://goldenbench/summary).",
      "inputSchema": {"type": "object", "properties": {}},
      "_meta": {"ui": {"resourceUri": APP_URI}}},
+    {"name": "run_multimodel_eval",
+     "description": "Run the multi-model zero-retention eval (hash-verified, simulated models) and return per-model metrics, consistency, gates and the zero-retention proof status. No prompt or output text is returned.",
+     "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "get_multimodel_report",
+     "description": "Per-model aggregate scores, consistency and per-model gates from the last multi-model run. Contains no prompt or output text.",
+     "inputSchema": {"type": "object", "properties": {}}},
 ]
 
 
@@ -83,6 +92,21 @@ def call_tool(name, arguments):
                 "dataset": result["dataset"],
                 "gates": result["gates"],
                 "metrics": {s: d["metrics"] for s, d in result["systems"].items()}}
+    if name == "run_multimodel_eval":
+        result = run_multimodel_eval()
+        return {"dataset": result["dataset"], "models": result["models"],
+                "consistency": result["consistency"],
+                "zero_retention": result["zero_retention"],
+                "gates_all_pass": result["gates_all_pass"]}
+    if name == "get_multimodel_report":
+        if MM_RESULTS_PATH.exists():
+            result = json.loads(MM_RESULTS_PATH.read_text())
+        else:
+            result = run_multimodel_eval()
+        return {"dataset": result["dataset"], "models": result["models"],
+                "consistency": result["consistency"],
+                "zero_retention": result["zero_retention"],
+                "gates_all_pass": result["gates_all_pass"]}
     raise KeyError("unknown tool: %s" % name)
 
 

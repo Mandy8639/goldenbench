@@ -18,3 +18,5 @@ jobs:
         run: python -m pytest -q
       - name: Run frozen eval (hash-locked, gates must pass)
         run: python -m goldenbench.evaluate
+      - name: Run multi-model zero-retention eval (hash-locked, per-model gates must pass)
+        run: python -m goldenbench.multimodel

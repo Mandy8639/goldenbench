@@ -36,6 +36,16 @@ frozen data from <code>results.json</code>; no backend is involved.</p>
 <h2>Failures by fix layer (baseline)</h2>
 <table id="layers"><tr><th>Fix layer</th><th>Case-mode tags</th></tr></table>
 
+<h2>Multi-model, zero-retention eval (simulated models)</h2>
+<p class="muted">One frozen, hash-locked contract scored across four simulated
+model configurations. No live model was called. Prompts and outputs are scored
+in process and discarded; only aggregate scores and failure tags persist.
+Data: <code>multimodel.json</code>.</p>
+<p id="mm-dataset" class="muted">Loading multi-model results...</p>
+<table id="mm-metrics"><tr><th>Simulated model</th><th>Task success</th><th>Groundedness</th><th>Refusal</th><th>Cases</th><th>Per-model gates</th></tr></table>
+<p id="mm-consistency" class="muted"></p>
+<p id="mm-retention" class="muted"></p>
+
 <p class="muted">Calibration: scorer pass/fail agreed with the human labels
 authored with each case spec in <span id="calib"></span> of cases.
 Corpus and cases are sha256 hash-locked; the eval refuses to run on a mismatch.
@@ -86,6 +96,30 @@ fetch('results.json').then(r => r.json()).then(data => {
     data.calibration.agreed + '/' + data.calibration.pairs;
 }).catch(err => {
   document.getElementById('dataset').textContent = 'Could not load results.json: ' + err;
+});
+fetch('multimodel.json').then(r => r.json()).then(data => {
+  const d = data.dataset;
+  document.getElementById('mm-dataset').textContent =
+    'Multi-model contract v' + d.version + ' - ' + d.cases + ' cases - ' +
+    'cases sha256 ' + d.multimodel_cases_sha256.slice(0, 16) + '...';
+  const mt = document.getElementById('mm-metrics');
+  Object.entries(data.models).forEach(([id, m]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + id + ' (simulated)</td><td>' + m.metrics.task_success.toFixed(4) +
+      '</td><td>' + m.metrics.groundedness.toFixed(4) + '</td><td>' +
+      m.metrics.refusal.toFixed(4) + '</td><td>' + m.cases_passed + '/' + m.cases_total +
+      '</td><td class="' + (m.gates_all_pass ? 'pass' : 'fail') + '">' +
+      (m.gates_all_pass ? 'PASS' : 'FAIL') + '</td>';
+    mt.appendChild(tr);
+  });
+  document.getElementById('mm-consistency').textContent =
+    'Consistency across models: kind agreement ' + data.consistency.kind_agreement.toFixed(4) +
+    ', pass agreement ' + data.consistency.pass_agreement.toFixed(4) + '.';
+  document.getElementById('mm-retention').textContent =
+    'Zero-retention: verified ' + data.zero_retention.verified +
+    '. Stored fields only: ' + data.zero_retention.stored_fields.join(', ') + '.';
+}).catch(err => {
+  document.getElementById('mm-dataset').textContent = 'Could not load multimodel.json: ' + err;
 });
 </script>
 </body>

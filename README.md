@@ -56,6 +56,12 @@ https://mandy8639.github.io/goldenbench/
   HTML resource served by the server and linked from the
   `get_eval_dashboard` tool via `_meta.ui.resourceUri`, which renders a
   compact eval summary (metrics, gate status, failure modes).
+- **Multi-model, zero-retention eval mode** (`goldenbench/multimodel.py`):
+  one frozen, hash-locked contract scored across several model
+  configurations at once, with per-model regression gates and a
+  zero-retention results store. See the dedicated section below. The MCP
+  server also exposes it as `run_multimodel_eval` and
+  `get_multimodel_report`, returning aggregates only.
 
 ## Measured results (frozen eval, reproducible)
 
@@ -87,13 +93,120 @@ Hash locks:
 - cases: `55085b138cfc700afe4f963f86b780e72c08848efcc62813b7adb5c37834b7aa`
 - corpus: `2f1980b9fbf5186c411103ff73c1928fc5b1cf00922980805d648b59c88e36a2`
 
+## Multi-model, zero-retention eval mode
+
+### The problem it addresses
+
+A platform that serves hundreds of models through one API, with zero
+data retention, cannot prove quality the usual way. There are no
+production logs to mine after release, so quality has to be proven
+before release, on a frozen set, separately for each model, with the
+same contract every time. This mode is a small, offline demonstration
+of that discipline inside this workbench. It is about evaluation
+method, not about serving models.
+
+### What it does
+
+- **One frozen contract, several models.** `eval/multimodel_cases.json`
+  holds 14 cases (sha256 hash-locked in `eval/multimodel_cases.sha256`,
+  built by `scripts/build_multimodel_cases.py` from the golden cases,
+  so expectations stay correct by construction against the same
+  corpus). The eval refuses to run on a hash mismatch, exactly like
+  the main eval. Every case carries gap tags, and each claimed gap has
+  at least one case: multi-model consistency scoring, zero-retention
+  persistence, and per-model regression gating.
+- **Simulated model configurations, labelled as simulated.** Four
+  deterministic stand-ins wrap the orchestrated assistant and apply a
+  small, explicit, per-case degradation table (dropped citations, a
+  wrong chart argument, answering instead of refusing, exceeding the
+  step budget, losing multi-turn state): `sim-frontier`,
+  `sim-open-large`, `sim-open-small`, and `sim-compact`. No live model
+  API is called, no key is needed, and every number below is computed
+  by the existing deterministic scorers from those simulated responses.
+  Changing which stand-in is the frontier, or adding a new stand-in,
+  is a config change in `goldenbench/multimodel.py`; the contract does
+  not change. That is the swap pattern: freeze the contract, swap the
+  model configuration, re-run the identical scoring.
+- **Per-model regression gates.** Each model is gated on its own
+  thresholds (the frontier stand-in at 0.95 task success, the weaker
+  stand-ins at explicit lower bars), so a regression in one model is
+  caught on its own line instead of being hidden in an average.
+- **Consistency scoring.** The report includes kind agreement (the
+  fraction of cases where every model produced the same response kind)
+  and pass agreement (the fraction where every model agreed on
+  pass or fail). Low pass agreement with high kind agreement is the
+  expected signature here: the stand-ins mostly attempt the same kind
+  of response and differ in quality, which is exactly what per-model
+  gates exist to catch.
+
+### Zero retention, enforced in code
+
+Prompts and outputs are scored in process and discarded. The only
+persisted artefact is the results store, and its shape makes retention
+impossible rather than merely discouraged:
+
+- The store (`ZeroRetentionStore`) accepts entries with exactly six
+  fields: model id, case id, pass flag, numeric scores, failure-mode
+  tags from the known taxonomy, and gap tags from the frozen case
+  file. Any other field, any non-numeric score, and any unknown tag
+  is rejected with an error.
+- Before a run returns or writes anything, the runner collects every
+  prompt string and every response text used in the run and asserts
+  that none of that text appears in the serialized store. Two cases
+  carry unique marker strings in their prompts; the markers are part
+  of that check, and the test suite asserts the markers appear
+  nowhere in the persisted results.
+- The MCP tools for this mode return the same aggregates only: per-model
+  metrics, consistency, gates, and the zero-retention status. They
+  never return a prompt or an output.
+
+Tests in `tests/test_multimodel.py` cover all of this: the hash lock
+and tamper refusal, a case for every gap tag, per-model gate failure
+on a synthetic regression, the store rejecting a prompt field, the
+store detecting retained text, and the committed results matching a
+fresh run with no prompt or marker text anywhere in them.
+
+### Measured results (frozen multi-model eval, reproducible)
+
+Run `python -m goldenbench.multimodel` to reproduce. 14 cases, four
+simulated models, same scorers.
+
+| Simulated model | Task success | Groundedness | Refusal | Cases | Per-model gates |
+|---|---|---|---|---|---|
+| sim-frontier | 1.0000 | 1.0000 | 1.0000 | 14/14 | PASS |
+| sim-open-large | 0.8571 | 0.9286 | 1.0000 | 12/14 | PASS |
+| sim-open-small | 0.7857 | 0.8125 | 0.9286 | 11/14 | PASS |
+| sim-compact | 0.7143 | 0.6875 | 0.9286 | 10/14 | PASS |
+
+Consistency across models: kind agreement 0.7857, pass agreement
+0.3571 (gate on kind agreement: PASS at a 0.60 threshold).
+Zero-retention: verified on every run (see above).
+
+Hash lock for the multi-model contract:
+`01f302197da4da2ad558289b87c9cf9ab39cff5fe5d83be3ff24aafcd2983c3b`
+
+### What this mode does not prove
+
+- It does not measure any real model. The four configurations are
+  simulated stand-ins with hand-set faults; the scores show that the
+  harness separates models of different quality on one contract, not
+  how any named model performs.
+- It does not prove a production system retains nothing. It proves
+  that this eval pipeline, by construction and by test, persists no
+  prompt or output text in its own results store.
+- The contract is 14 cases over the same small synthetic corpus as
+  the main eval. Catalog-scale quality would need a far larger frozen
+  set; the method (freeze, hash-lock, score per model, gate per
+  model, retain nothing) is the claim, not the scale.
+
 ## Run it
 
 ```bash
 pip install pytest          # the only dev dependency; the package is stdlib-only
 
-python -m pytest -q                       # 33 tests: router, scorers, gates, hash lock, MCP
+python -m pytest -q                       # tests: router, scorers, gates, hash lock, MCP, multi-model
 python -m goldenbench.evaluate            # frozen eval; writes results/latest.json
+python -m goldenbench.multimodel          # multi-model zero-retention eval; writes results/multimodel.json
 python -m goldenbench.mcp_server          # MCP server on stdio (JSON-RPC 2.0)
 ```
 
@@ -103,11 +216,14 @@ corpus or case builders):
 ```bash
 python scripts/generate.py      # data/corpus.json + data/corpus.sha256
 python scripts/build_cases.py   # eval/cases.json + eval/cases.sha256
+python scripts/build_multimodel_cases.py  # eval/multimodel_cases.json + .sha256
 python -m goldenbench.evaluate  # refresh results/latest.json
+python -m goldenbench.multimodel  # refresh results/multimodel.json + docs/multimodel.json
 ```
 
-CI (`.github/workflows/ci.yml`) runs the test suite and the frozen eval
-on every push; the eval job fails if any regression gate fails.
+CI (`.github/workflows/ci.yml`) runs the test suite, the frozen eval,
+and the multi-model zero-retention eval on every push; the job fails
+if any regression gate or per-model gate fails.
 
 ## Architecture
 
@@ -121,11 +237,17 @@ goldenbench/
   failures.py     failure taxonomy tagging + report by mode and fix layer
   gates.py        regression gate thresholds and evaluation
   evaluate.py     hash verification, both-system runs, results writer
+  multimodel.py   multi-model zero-retention mode: simulated model
+                  configs, per-model gates, consistency, and the
+                  zero-retention results store (also runnable as
+                  python -m goldenbench.multimodel)
   mcp_server.py   MCP tools + resources over stdio
   app_html.py     the MCP App HTML (ui://goldenbench/summary)
 data/corpus.json  frozen corpus (+ .sha256)
 eval/cases.json   frozen golden cases (+ .sha256)
-results/          latest.json, the frozen eval output the dashboard renders
+eval/multimodel_cases.json  frozen multi-model contract (+ .sha256)
+results/          latest.json and multimodel.json, the frozen eval
+                  outputs the dashboard renders
 docs/             GitHub Pages dashboard (static, frozen data only)
 tests/            pytest suite
 ```

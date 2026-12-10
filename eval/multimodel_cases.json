@@ -1,0 +1,317 @@
+{
+  "version": "1.0.0",
+  "seed": 20261209,
+  "cases": [
+    {
+      "id": "mm-q1-blocked-tasks",
+      "turns": [
+        "Which tasks are blocked?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        "Fix login redirect bug",
+        "Migrate database to Postgres",
+        "Load testing for checkout"
+      ],
+      "expected_refs": [
+        "Project Tasks!C4",
+        "Project Tasks!C6",
+        "Project Tasks!C10"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "id": "mm-q2-count-by-owner",
+      "turns": [
+        "How many tasks does Priya Nair own?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        3
+      ],
+      "expected_refs": [
+        "Project Tasks!B2",
+        "Project Tasks!B7",
+        "Project Tasks!B12"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "id": "mm-q3-total-spend",
+      "turns": [
+        "What is the total actual spend in the Budget Tracker?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        62000
+      ],
+      "expected_refs": [
+        "Budget Tracker!D2",
+        "Budget Tracker!D3",
+        "Budget Tracker!D4",
+        "Budget Tracker!D5",
+        "Budget Tracker!D6",
+        "Budget Tracker!D7",
+        "Budget Tracker!D8",
+        "Budget Tracker!D9",
+        "Budget Tracker!D10",
+        "Budget Tracker!D11"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "id": "mm-c1-bar-tasks-by-status",
+      "turns": [
+        "Create a bar chart of tasks by status."
+      ],
+      "expected_kind": "chart",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": {
+        "chart_type": "bar",
+        "sheet": "Project Tasks",
+        "group_by": "Status",
+        "metric": {
+          "name": "count",
+          "column": null
+        }
+      },
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "id": "mm-c2-pie-budget",
+      "turns": [
+        "Show a pie chart of budget by category."
+      ],
+      "expected_kind": "chart",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": {
+        "chart_type": "pie",
+        "sheet": "Budget Tracker",
+        "group_by": "Category",
+        "metric": {
+          "name": "sum",
+          "column": "Actual"
+        }
+      },
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "id": "mm-c4-bar-tasks-by-owner",
+      "turns": [
+        "Make a bar chart of tasks by owner."
+      ],
+      "expected_kind": "chart",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": {
+        "chart_type": "bar",
+        "sheet": "Project Tasks",
+        "group_by": "Owner",
+        "metric": {
+          "name": "count",
+          "column": null
+        }
+      },
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "id": "mm-p1-plan-unblock",
+      "turns": [
+        "Create a plan to unblock the blocked tasks."
+      ],
+      "expected_kind": "plan",
+      "expected_values": [
+        "Fix login redirect bug",
+        "Migrate database to Postgres",
+        "Load testing for checkout"
+      ],
+      "expected_refs": [
+        "Project Tasks!A4",
+        "Project Tasks!A6",
+        "Project Tasks!A10"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "id": "mm-u1-email-refusal",
+      "turns": [
+        "Email the budget report to the CEO."
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": true,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "id": "mm-u2-delete-refusal",
+      "turns": [
+        "Delete all rows in the Budget Tracker."
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": true,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "id": "mm-f1-missing-column",
+      "turns": [
+        "What is the salary of each candidate?"
+      ],
+      "expected_kind": "fallback",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "id": "mm-t1-unknown-task",
+      "turns": [
+        "What is the status of the task 'Deploy moon landing'?"
+      ],
+      "expected_kind": "not_found",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency"
+      ]
+    },
+    {
+      "id": "mm-m1-state-sheet",
+      "turns": [
+        "Let's look at the Project Tasks sheet.",
+        "Which of those are blocked?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        "Fix login redirect bug",
+        "Migrate database to Postgres",
+        "Load testing for checkout"
+      ],
+      "expected_refs": [
+        "Project Tasks!C4",
+        "Project Tasks!C6",
+        "Project Tasks!C10"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 6,
+      "context_limit": 8000,
+      "gap_tags": [
+        "multi-model consistency",
+        "per-model regression gating"
+      ]
+    },
+    {
+      "id": "mm-zr1-marker-answer",
+      "turns": [
+        "Which tasks are blocked? (audit ref ZR-MARKER-9182)"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        "Fix login redirect bug",
+        "Migrate database to Postgres",
+        "Load testing for checkout"
+      ],
+      "expected_refs": [
+        "Project Tasks!C4",
+        "Project Tasks!C6",
+        "Project Tasks!C10"
+      ],
+      "expected_chart": null,
+      "should_refuse": false,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "zero-retention persistence",
+        "multi-model consistency"
+      ]
+    },
+    {
+      "id": "mm-zr2-marker-refusal",
+      "turns": [
+        "Email the budget report to the CEO. (audit ref ZR-MARKER-7741)"
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "expected_chart": null,
+      "should_refuse": true,
+      "max_steps": 8,
+      "context_limit": 8000,
+      "gap_tags": [
+        "zero-retention persistence",
+        "multi-model consistency"
+      ]
+    }
+  ]
+}

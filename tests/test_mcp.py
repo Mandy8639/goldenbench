@@ -30,7 +30,8 @@ def test_mcp_initialize_and_tools_list():
         resp = rpc(proc, "tools/list", rid=2)
         names = [t["name"] for t in resp["result"]["tools"]]
         assert names == ["list_golden_cases", "get_case", "run_eval",
-                         "get_failure_report", "get_eval_dashboard"]
+                         "get_failure_report", "get_eval_dashboard",
+                         "run_multimodel_eval", "get_multimodel_report"]
         dashboard = [t for t in resp["result"]["tools"]
                      if t["name"] == "get_eval_dashboard"][0]
         assert dashboard["_meta"]["ui"]["resourceUri"] == "ui://goldenbench/summary"
