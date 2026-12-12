@@ -343,6 +343,81 @@ employment or production experience.
 
 Run: `python -m goldenbench.banking`
 
+## Data quality pack: contributor data quality for a lab benchmark
+
+A fourth mode (`goldenbench/dataquality.py`), built for a Forward
+Deployed Engineer role whose customers are frontier AI labs: the lab
+commissions a benchmark, expert contributors label the items, and the
+delivery has to come back cleaned, with evidence. It applies this
+repo's discipline (frozen hash-locked data, deterministic rules,
+gates) to contributor data quality.
+
+- **Synthetic corpus** (`data/dataquality_corpus.json`, hash-locked,
+  built by `goldenbench/dataquality_corpus.py`): a fictional
+  engagement, 60 professional-reasoning items (budget arithmetic,
+  scheduling, percent change, ordering logic, policy classification,
+  table reading) whose answers are computed by construction, labeled
+  by 12 invented contributors, 4 labels per item on a fixed rotation.
+  The corpus carries no answers.
+- **Frozen truth** (`eval/dataquality_truth.json`, hash-locked):
+  the gold answer for every item, the 30 gold-seeded item ids, and
+  each contributor's planted profile (8 reliable, 2 careless, 1
+  near-random, 1 spammer who always picks the first option). The
+  corpus and the truth were committed before the cleaning engine
+  was written.
+- **Contributor measurement**: gold accuracy on the gold-seeded
+  items each contributor labeled, mean pairwise agreement over
+  contributor pairs, and a pooled Cohen's kappa over the same pair
+  observations.
+- **Quarantine**: gold accuracy below 0.60, or one option making up
+  at least 90 percent of a contributor's labels. Quarantined labels
+  are excluded from adjudication, and the exclusion is recorded on
+  every affected item.
+- **Adjudication**: majority vote among surviving contributors,
+  with full provenance per item (who labeled it, who was excluded,
+  the agreement level, and the adjudication path). A tie, or a
+  winner under 60 percent of the surviving labels, delivers no
+  label and flags the item for expert review instead of guessing.
+- **Delivery scoring**: the cleaned labels and the raw majority
+  vote are both scored against the full hidden truth; the cleaned
+  accuracy counts review-flagged items as not correct. Quarantine
+  quality is scored as precision and recall against the planted
+  bad profiles.
+- **Gates**: six regression gates (cleaned accuracy, accuracy
+  improvement over raw majority, quarantine recall and precision,
+  coverage, mean pairwise agreement). All PASS on the frozen data;
+  the runner exits non-zero on any failure.
+- **Delivery evidence report** (`results/dataquality_evidence.md`
+  and `.json`): generated from the run, in the shape a lab's data
+  team reads: provenance with hashes, methodology, the contributor
+  table, delivery numbers, known limitations, and a monitoring
+  plan. Every number in it comes from the run.
+
+Measured results (frozen data, reproducible): raw majority accuracy
+0.9167, cleaned accuracy 0.9833 (1.0000 over the 59 delivered items),
+coverage 0.9833 with 1 item flagged for expert review, quarantine
+precision and recall both 1.0 against the planted bad profiles,
+mean pairwise agreement 0.6481, pooled kappa 0.5195. Corpus sha256:
+`059f2e8b10b5a6fb3c206828b41d09f366ce63cc55b1c28596b66ed0912de454`;
+truth `2294752ad9034014fc20b35e2b93c99372f3c6d93a086244c4389f5ccb97edf8`.
+
+### Honest limits of the pack
+
+Synthetic engagement, small N, fictional lab: the numbers measure
+the pipeline against its planted truth, not accuracy on a real
+contributor pool. Gold accuracy rests on 10 gold-seeded items per
+contributor, the quarantine thresholds are fixed v1 constants, the
+noise flags are heuristics that cannot catch a confidently wrong
+consensus on a non-seeded item, and the assignment rotation
+interleaves the planted profiles so no item draws more than one
+planted-bad labeler, which makes the raw majority baseline stronger
+than a random draw would. This is a personal portfolio build
+demonstrating data-quality method for lab benchmark delivery; it
+uses no real lab or contributor data and implies no employment or
+affiliation.
+
+Run: `python -m goldenbench.dataquality`
+
 ## Run it
 
 ```bash
@@ -352,6 +427,7 @@ python -m pytest -q                       # tests: router, scorers, gates, hash 
 python -m goldenbench.evaluate            # frozen eval; writes results/latest.json
 python -m goldenbench.multimodel          # multi-model zero-retention eval; writes results/multimodel.json
 python -m goldenbench.banking             # banking pack; writes results/banking.json + evidence report
+python -m goldenbench.dataquality             # data quality pack; writes results/dataquality.json + evidence report
 python -m goldenbench.mcp_server          # MCP server on stdio (JSON-RPC 2.0)
 ```
 
@@ -363,6 +439,7 @@ python scripts/generate.py      # data/corpus.json + data/corpus.sha256
 python scripts/build_cases.py   # eval/cases.json + eval/cases.sha256
 python scripts/build_multimodel_cases.py  # eval/multimodel_cases.json + .sha256
 python scripts/generate_banking_corpus.py # data/banking_corpus.json + .sha256
+python scripts/generate_dataquality_corpus.py # data/dataquality_corpus.json + eval/dataquality_truth.json + locks
 python scripts/build_banking_cases.py     # eval/banking_cases.json + eval/banking_adversarial.json (+ .sha256)
 python -m goldenbench.evaluate  # refresh results/latest.json
 python -m goldenbench.multimodel  # refresh results/multimodel.json + docs/multimodel.json

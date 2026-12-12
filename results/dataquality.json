@@ -1,0 +1,1952 @@
+{
+  "mode": "data-quality-pack",
+  "note": "Synthetic engagement for a fictional frontier lab; the contributors and their quality profiles are planted so the cleaning can be scored against known truth. All numbers come from the frozen corpus and truth files and the deterministic rules in this module; no live model was called and no real data was used.",
+  "dataset": {
+    "version": "1.0.0",
+    "seed": 20261281,
+    "items": 60,
+    "contributors": 12,
+    "labels": 240,
+    "gold_seeded_items": 30,
+    "corpus_sha256": "059f2e8b10b5a6fb3c206828b41d09f366ce63cc55b1c28596b66ed0912de454",
+    "truth_sha256": "2294752ad9034014fc20b35e2b93c99372f3c6d93a086244c4389f5ccb97edf8"
+  },
+  "thresholds": {
+    "quarantine_gold_accuracy": 0.6,
+    "degenerate_share": 0.9,
+    "review_min_share": 0.6,
+    "low_agreement_share": 0.75
+  },
+  "contributors": [
+    {
+      "id": "C01",
+      "name": "Amara O.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 1.0,
+      "mean_pairwise_agreement": 0.8611,
+      "max_option_share": 0.3,
+      "status": "active",
+      "quarantine_reasons": []
+    },
+    {
+      "id": "C02",
+      "name": "Ben K.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 1.0,
+      "mean_pairwise_agreement": 0.8778,
+      "max_option_share": 0.4,
+      "status": "active",
+      "quarantine_reasons": []
+    },
+    {
+      "id": "C03",
+      "name": "Dana P.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 0.8,
+      "mean_pairwise_agreement": 0.7333,
+      "max_option_share": 0.35,
+      "status": "active",
+      "quarantine_reasons": []
+    },
+    {
+      "id": "C04",
+      "name": "Priya S.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 0.9,
+      "mean_pairwise_agreement": 0.7333,
+      "max_option_share": 0.35,
+      "status": "active",
+      "quarantine_reasons": []
+    },
+    {
+      "id": "C05",
+      "name": "Tomas R.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 1.0,
+      "mean_pairwise_agreement": 0.6556,
+      "max_option_share": 0.5,
+      "status": "active",
+      "quarantine_reasons": []
+    },
+    {
+      "id": "C06",
+      "name": "Omar F.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 0.3,
+      "mean_pairwise_agreement": 0.3056,
+      "max_option_share": 0.3,
+      "status": "quarantined",
+      "quarantine_reasons": [
+        "gold_accuracy_below_threshold"
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "Ingrid L.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 0.9,
+      "mean_pairwise_agreement": 0.6833,
+      "max_option_share": 0.35,
+      "status": "active",
+      "quarantine_reasons": []
+    },
+    {
+      "id": "C08",
+      "name": "Marcus W.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 0.8,
+      "mean_pairwise_agreement": 0.5889,
+      "max_option_share": 0.5,
+      "status": "active",
+      "quarantine_reasons": []
+    },
+    {
+      "id": "C09",
+      "name": "Ruth G.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 0.7,
+      "mean_pairwise_agreement": 0.5889,
+      "max_option_share": 0.35,
+      "status": "active",
+      "quarantine_reasons": []
+    },
+    {
+      "id": "C10",
+      "name": "Sofia D.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 1.0,
+      "mean_pairwise_agreement": 0.7444,
+      "max_option_share": 0.35,
+      "status": "active",
+      "quarantine_reasons": []
+    },
+    {
+      "id": "C11",
+      "name": "Kyle B.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 0.4,
+      "mean_pairwise_agreement": 0.3,
+      "max_option_share": 1.0,
+      "status": "quarantined",
+      "quarantine_reasons": [
+        "gold_accuracy_below_threshold",
+        "degenerate_label_distribution"
+      ]
+    },
+    {
+      "id": "C12",
+      "name": "Kenji T.",
+      "labels": 20,
+      "gold_items": 10,
+      "gold_accuracy": 0.9,
+      "mean_pairwise_agreement": 0.7056,
+      "max_option_share": 0.35,
+      "status": "active",
+      "quarantine_reasons": []
+    }
+  ],
+  "agreement": {
+    "mean_pairwise_agreement": 0.6481,
+    "pooled_kappa": 0.5195,
+    "observed_agreement": 0.6417,
+    "expected_agreement": 0.2543,
+    "pairs_compared": 36,
+    "pair_observations": 360
+  },
+  "quarantine": {
+    "planted_bad_ids": [
+      "C06",
+      "C11"
+    ],
+    "quarantined_ids": [
+      "C06",
+      "C11"
+    ],
+    "true_positives": 2,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "delivery": {
+    "items": 60,
+    "delivered": 59,
+    "needs_review": 1,
+    "coverage": 0.9833,
+    "raw_majority_accuracy": 0.9167,
+    "cleaned_accuracy": 0.9833,
+    "cleaned_accuracy_on_delivered": 1.0,
+    "accuracy_improvement": 0.0667
+  },
+  "flag_counts": {
+    "low_agreement": 14,
+    "gold_conflict": 2,
+    "quarantine_changed_outcome": 4
+  },
+  "items": [
+    {
+      "item_id": "DQ-001",
+      "family": "budget_remainder",
+      "status": "delivered",
+      "path": "majority",
+      "delivered_label": 0,
+      "delivered_option": "$4,210",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 0.75,
+      "labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-002",
+      "family": "schedule_end",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 0,
+      "delivered_option": "10:50 AM",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 1.0,
+      "labelers": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "surviving_labelers": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-003",
+      "family": "percent_change",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 2,
+      "delivered_option": "10%",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 0.6667,
+      "labelers": [
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "surviving_labelers": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-004",
+      "family": "order_logic",
+      "status": "needs_review",
+      "path": "needs_review_tie",
+      "delivered_label": null,
+      "delivered_option": null,
+      "raw_majority_label": 1,
+      "gold_label": 2,
+      "agreement": 0.3333,
+      "labelers": [
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "surviving_labelers": [
+        "C04",
+        "C05",
+        "C07"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-005",
+      "family": "policy_classify",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 2,
+      "delivered_option": "Approved automatically",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "surviving_labelers": [
+        "C05",
+        "C07",
+        "C08"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-006",
+      "family": "table_reading",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 3,
+      "delivered_option": "Q3",
+      "raw_majority_label": 3,
+      "gold_label": 3,
+      "agreement": 1.0,
+      "labelers": [
+        "C06",
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "surviving_labelers": [
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-007",
+      "family": "budget_remainder",
+      "status": "delivered",
+      "path": "majority",
+      "delivered_label": 0,
+      "delivered_option": "$7,440",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 0.75,
+      "labelers": [
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "surviving_labelers": [
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-008",
+      "family": "schedule_end",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 3,
+      "delivered_option": "2:25 PM",
+      "raw_majority_label": 3,
+      "gold_label": 3,
+      "agreement": 0.6667,
+      "labelers": [
+        "C08",
+        "C09",
+        "C10",
+        "C11"
+      ],
+      "surviving_labelers": [
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-009",
+      "family": "percent_change",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 3,
+      "delivered_option": "25%",
+      "raw_majority_label": 0,
+      "gold_label": 3,
+      "agreement": 0.6667,
+      "labelers": [
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C09",
+        "C10",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": [
+        "low_agreement",
+        "gold_conflict",
+        "quarantine_changed_outcome"
+      ]
+    },
+    {
+      "item_id": "DQ-010",
+      "family": "order_logic",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 2,
+      "delivered_option": "Beacon",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C10",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-011",
+      "family": "policy_classify",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 0,
+      "delivered_option": "Security review plus vice president sign-off",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-012",
+      "family": "table_reading",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 2,
+      "delivered_option": "Q4",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C12"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-013",
+      "family": "budget_remainder",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 3,
+      "delivered_option": "$2,425",
+      "raw_majority_label": 3,
+      "gold_label": 3,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-014",
+      "family": "schedule_end",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 0,
+      "delivered_option": "11:05 AM",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 1.0,
+      "labelers": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "surviving_labelers": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-015",
+      "family": "percent_change",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 0,
+      "delivered_option": "20%",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 1.0,
+      "labelers": [
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "surviving_labelers": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-016",
+      "family": "order_logic",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "Northfield",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 0.6667,
+      "labelers": [
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "surviving_labelers": [
+        "C04",
+        "C05",
+        "C07"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-017",
+      "family": "policy_classify",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 2,
+      "delivered_option": "Security review plus vice president sign-off",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 0.6667,
+      "labelers": [
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "surviving_labelers": [
+        "C05",
+        "C07",
+        "C08"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-018",
+      "family": "table_reading",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "508",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C06",
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "surviving_labelers": [
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-019",
+      "family": "budget_remainder",
+      "status": "delivered",
+      "path": "majority",
+      "delivered_label": 1,
+      "delivered_option": "$2,915",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 0.75,
+      "labelers": [
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "surviving_labelers": [
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-020",
+      "family": "schedule_end",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 2,
+      "delivered_option": "10:10 AM",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C08",
+        "C09",
+        "C10",
+        "C11"
+      ],
+      "surviving_labelers": [
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-021",
+      "family": "percent_change",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 2,
+      "delivered_option": "50%",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C09",
+        "C10",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-022",
+      "family": "order_logic",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 3,
+      "delivered_option": "Onyx",
+      "raw_majority_label": 3,
+      "gold_label": 3,
+      "agreement": 0.6667,
+      "labelers": [
+        "C01",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C10",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-023",
+      "family": "policy_classify",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 2,
+      "delivered_option": "Security review plus vice president sign-off",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-024",
+      "family": "table_reading",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 2,
+      "delivered_option": "Q4",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C12"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-025",
+      "family": "budget_remainder",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 1,
+      "delivered_option": "$2,675",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-026",
+      "family": "schedule_end",
+      "status": "delivered",
+      "path": "majority",
+      "delivered_label": 2,
+      "delivered_option": "2:25 PM",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 0.75,
+      "labelers": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "surviving_labelers": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-027",
+      "family": "percent_change",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "25%",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "surviving_labelers": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-028",
+      "family": "order_logic",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 2,
+      "delivered_option": "Atlas",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "surviving_labelers": [
+        "C04",
+        "C05",
+        "C07"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-029",
+      "family": "policy_classify",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 2,
+      "delivered_option": "Needs a director's approval",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 0.6667,
+      "labelers": [
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "surviving_labelers": [
+        "C05",
+        "C07",
+        "C08"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-030",
+      "family": "table_reading",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 0,
+      "delivered_option": "Q2",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 1.0,
+      "labelers": [
+        "C06",
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "surviving_labelers": [
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-031",
+      "family": "budget_remainder",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 0,
+      "delivered_option": "$5,005",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 1.0,
+      "labelers": [
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "surviving_labelers": [
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-032",
+      "family": "schedule_end",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "9:50 AM",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C08",
+        "C09",
+        "C10",
+        "C11"
+      ],
+      "surviving_labelers": [
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-033",
+      "family": "percent_change",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "20%",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C09",
+        "C10",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-034",
+      "family": "order_logic",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 3,
+      "delivered_option": "Northfield",
+      "raw_majority_label": 3,
+      "gold_label": 3,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C10",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-035",
+      "family": "policy_classify",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 3,
+      "delivered_option": "Rejected",
+      "raw_majority_label": 3,
+      "gold_label": 3,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-036",
+      "family": "table_reading",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 2,
+      "delivered_option": "Q3",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C12"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-037",
+      "family": "budget_remainder",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 2,
+      "delivered_option": "$4,825",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-038",
+      "family": "schedule_end",
+      "status": "delivered",
+      "path": "majority",
+      "delivered_label": 2,
+      "delivered_option": "9:40 AM",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 0.75,
+      "labelers": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "surviving_labelers": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-039",
+      "family": "percent_change",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "10%",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 0.6667,
+      "labelers": [
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "surviving_labelers": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-040",
+      "family": "order_logic",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 3,
+      "delivered_option": "Linden",
+      "raw_majority_label": 0,
+      "gold_label": 3,
+      "agreement": 0.6667,
+      "labelers": [
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "surviving_labelers": [
+        "C04",
+        "C05",
+        "C07"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": [
+        "low_agreement",
+        "quarantine_changed_outcome"
+      ]
+    },
+    {
+      "item_id": "DQ-041",
+      "family": "policy_classify",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "Security review plus vice president sign-off",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "surviving_labelers": [
+        "C05",
+        "C07",
+        "C08"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-042",
+      "family": "table_reading",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "410",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C06",
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "surviving_labelers": [
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-043",
+      "family": "budget_remainder",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 1,
+      "delivered_option": "$4,560",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "surviving_labelers": [
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-044",
+      "family": "schedule_end",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 3,
+      "delivered_option": "4:50 PM",
+      "raw_majority_label": 3,
+      "gold_label": 3,
+      "agreement": 1.0,
+      "labelers": [
+        "C08",
+        "C09",
+        "C10",
+        "C11"
+      ],
+      "surviving_labelers": [
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-045",
+      "family": "percent_change",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "20%",
+      "raw_majority_label": 0,
+      "gold_label": 1,
+      "agreement": 0.6667,
+      "labelers": [
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C09",
+        "C10",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": [
+        "low_agreement",
+        "gold_conflict",
+        "quarantine_changed_outcome"
+      ]
+    },
+    {
+      "item_id": "DQ-046",
+      "family": "order_logic",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 0,
+      "delivered_option": "Cobalt",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 0.6667,
+      "labelers": [
+        "C01",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C10",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-047",
+      "family": "policy_classify",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 0,
+      "delivered_option": "Team lead alone",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-048",
+      "family": "table_reading",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 3,
+      "delivered_option": "Q2",
+      "raw_majority_label": 3,
+      "gold_label": 3,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C12"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-049",
+      "family": "budget_remainder",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 3,
+      "delivered_option": "$6,680",
+      "raw_majority_label": 3,
+      "gold_label": 3,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-050",
+      "family": "schedule_end",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 2,
+      "delivered_option": "4:25 PM",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "surviving_labelers": [
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-051",
+      "family": "percent_change",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 2,
+      "delivered_option": "50%",
+      "raw_majority_label": 2,
+      "gold_label": 2,
+      "agreement": 1.0,
+      "labelers": [
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "surviving_labelers": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-052",
+      "family": "order_logic",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 3,
+      "delivered_option": "Beacon",
+      "raw_majority_label": 3,
+      "gold_label": 3,
+      "agreement": 1.0,
+      "labelers": [
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "surviving_labelers": [
+        "C04",
+        "C05",
+        "C07"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-053",
+      "family": "policy_classify",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "Security review plus vice president sign-off",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "surviving_labelers": [
+        "C05",
+        "C07",
+        "C08"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-054",
+      "family": "table_reading",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "Q3",
+      "raw_majority_label": 2,
+      "gold_label": 1,
+      "agreement": 0.6667,
+      "labelers": [
+        "C06",
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "surviving_labelers": [
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "excluded_labelers": [
+        "C06"
+      ],
+      "flags": [
+        "low_agreement",
+        "quarantine_changed_outcome"
+      ]
+    },
+    {
+      "item_id": "DQ-055",
+      "family": "budget_remainder",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 3,
+      "delivered_option": "$5,490",
+      "raw_majority_label": 3,
+      "gold_label": 3,
+      "agreement": 1.0,
+      "labelers": [
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "surviving_labelers": [
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-056",
+      "family": "schedule_end",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "11:35 AM",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C08",
+        "C09",
+        "C10",
+        "C11"
+      ],
+      "surviving_labelers": [
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-057",
+      "family": "percent_change",
+      "status": "delivered",
+      "path": "majority_after_quarantine",
+      "delivered_label": 0,
+      "delivered_option": "40%",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 0.6667,
+      "labelers": [
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C09",
+        "C10",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-058",
+      "family": "order_logic",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 1,
+      "delivered_option": "Cobalt",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C10",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-059",
+      "family": "policy_classify",
+      "status": "delivered",
+      "path": "unanimous_after_quarantine",
+      "delivered_label": 0,
+      "delivered_option": "Rejected",
+      "raw_majority_label": 0,
+      "gold_label": 0,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C11",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C12"
+      ],
+      "excluded_labelers": [
+        "C11"
+      ],
+      "flags": []
+    },
+    {
+      "item_id": "DQ-060",
+      "family": "table_reading",
+      "status": "delivered",
+      "path": "unanimous",
+      "delivered_label": 1,
+      "delivered_option": "Q2",
+      "raw_majority_label": 1,
+      "gold_label": 1,
+      "agreement": 1.0,
+      "labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C12"
+      ],
+      "surviving_labelers": [
+        "C01",
+        "C02",
+        "C03",
+        "C12"
+      ],
+      "excluded_labelers": [],
+      "flags": []
+    }
+  ],
+  "examples": [
+    {
+      "item_id": "DQ-003",
+      "family": "percent_change",
+      "stem": "A team's monthly signups grew from 100 to 110. By what percent did signups grow?",
+      "options": [
+        "25%",
+        "9%",
+        "10%",
+        "20%"
+      ],
+      "gold_label": 2,
+      "delivered_label": 2,
+      "raw_majority_label": 2,
+      "path": "majority_after_quarantine",
+      "agreement": 0.6667,
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-004",
+      "family": "order_logic",
+      "stem": "Four pilot projects, Juniper, Cobalt, Quartz and Beacon, finished a review round in some order. The review log records: Cobalt finished immediately before Quartz. Juniper finished immediately before Cobalt. Quartz finished immediately before Beacon. Which project finished in position 4?",
+      "options": [
+        "Juniper",
+        "Cobalt",
+        "Beacon",
+        "Quartz"
+      ],
+      "gold_label": 2,
+      "delivered_label": null,
+      "raw_majority_label": 1,
+      "path": "needs_review_tie",
+      "agreement": 0.3333,
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-005",
+      "family": "policy_classify",
+      "stem": "Company expense policy: amounts up to $200 are approved automatically. Amounts over $200 and up to $1,000 need a team manager's approval. Amounts over $1,000 need a director's approval. Contractors may not submit expenses, and a contractor's expense is rejected. An employee submits an expense of $77. What does the policy say happens?",
+      "options": [
+        "Needs a director's approval",
+        "Rejected",
+        "Approved automatically",
+        "Needs a team manager's approval"
+      ],
+      "gold_label": 2,
+      "delivered_label": 2,
+      "raw_majority_label": 2,
+      "path": "unanimous_after_quarantine",
+      "agreement": 1.0,
+      "flags": []
+    },
+    {
+      "item_id": "DQ-006",
+      "family": "table_reading",
+      "stem": "A support team resolved tickets by quarter: Q1: 159, Q2: 115, Q3: 171, Q4: 122. In which quarter did the count grow the most compared with the quarter before it?",
+      "options": [
+        "Q1",
+        "Q2",
+        "Q4",
+        "Q3"
+      ],
+      "gold_label": 3,
+      "delivered_label": 3,
+      "raw_majority_label": 3,
+      "path": "unanimous_after_quarantine",
+      "agreement": 1.0,
+      "flags": []
+    },
+    {
+      "item_id": "DQ-008",
+      "family": "schedule_end",
+      "stem": "A workshop starts at 1:00 PM and runs for 45 minutes. After a 10 minute break, a second session runs for 30 minutes. At what time does the second session end?",
+      "options": [
+        "2:35 PM",
+        "1:40 PM",
+        "2:15 PM",
+        "2:25 PM"
+      ],
+      "gold_label": 3,
+      "delivered_label": 3,
+      "raw_majority_label": 3,
+      "path": "majority_after_quarantine",
+      "agreement": 0.6667,
+      "flags": [
+        "low_agreement"
+      ]
+    },
+    {
+      "item_id": "DQ-009",
+      "family": "percent_change",
+      "stem": "A team's monthly signups grew from 300 to 375. By what percent did signups grow?",
+      "options": [
+        "35%",
+        "20%",
+        "15%",
+        "25%"
+      ],
+      "gold_label": 3,
+      "delivered_label": 3,
+      "raw_majority_label": 0,
+      "path": "majority_after_quarantine",
+      "agreement": 0.6667,
+      "flags": [
+        "low_agreement",
+        "gold_conflict",
+        "quarantine_changed_outcome"
+      ]
+    },
+    {
+      "item_id": "DQ-010",
+      "family": "order_logic",
+      "stem": "Four pilot projects, Mosaic, Beacon, Prairie and Harbor, finished a review round in some order. The review log records: Prairie finished immediately before Mosaic. Harbor finished immediately before Prairie. Beacon finished immediately before Harbor. Which project finished in position 1?",
+      "options": [
+        "Prairie",
+        "Harbor",
+        "Beacon",
+        "Mosaic"
+      ],
+      "gold_label": 2,
+      "delivered_label": 2,
+      "raw_majority_label": 2,
+      "path": "unanimous_after_quarantine",
+      "agreement": 1.0,
+      "flags": []
+    },
+    {
+      "item_id": "DQ-011",
+      "family": "policy_classify",
+      "stem": "System access policy: read access is granted by the team lead alone. Write access needs the team lead and a security review. Admin access needs a security review and a vice president's sign-off. An engineer requests admin access to the reporting system. Which approval path does the policy require?",
+      "options": [
+        "Security review plus vice president sign-off",
+        "Team lead plus security review",
+        "Team lead alone",
+        "No approval path exists"
+      ],
+      "gold_label": 0,
+      "delivered_label": 0,
+      "raw_majority_label": 0,
+      "path": "unanimous_after_quarantine",
+      "agreement": 1.0,
+      "flags": []
+    }
+  ],
+  "gates": {
+    "cleaned_accuracy": {
+      "value": 0.9833,
+      "threshold": 0.9,
+      "status": "PASS"
+    },
+    "accuracy_improvement": {
+      "value": 0.0667,
+      "threshold": 0.03,
+      "status": "PASS"
+    },
+    "quarantine_recall": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "status": "PASS"
+    },
+    "quarantine_precision": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "status": "PASS"
+    },
+    "coverage": {
+      "value": 0.9833,
+      "threshold": 0.85,
+      "status": "PASS"
+    },
+    "mean_pairwise_agreement": {
+      "value": 0.6481,
+      "threshold": 0.55,
+      "status": "PASS"
+    }
+  },
+  "gates_all_pass": true
+}
