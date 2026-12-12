@@ -243,6 +243,106 @@ everything else - frozen inputs, deterministic scoring, honest limits.
 
 Run: `python -m goldenbench.visibility`
 
+## Banking pack: a regulated-industry eval testbed
+
+A third mode (`goldenbench/banking.py`), built for a Forward Deployed
+AI Engineer role whose work is evaluation testbeds, golden dataset
+curation, CI/CD eval gates, and guardrail verification in a regulated
+industry. It applies this repo's discipline (frozen hash-locked data,
+deterministic scorers, calibration, gates) to a bank support and
+operations assistant.
+
+- **Synthetic corpus** (`data/banking_corpus.json`, hash-locked,
+  built by `goldenbench/banking_corpus.py`): six hand-authored
+  documents for a fictional institution, Harborline Bank - account
+  servicing, a fee schedule, card disputes and error resolution, wire
+  transfers, escalation and complaint policy, and identity
+  verification. Each section carries a facts dict with the
+  load-bearing values, so expectations are computed from the corpus
+  and are correct by construction.
+- **Golden pack** (`eval/banking_cases.json`, hash-locked): 24 cases -
+  grounded Q&A with citation expectations, correct refusals
+  (investment advice, legal advice, another customer's data, out of
+  scope), escalations a human must take (fraud report, stolen card,
+  identity theft, formal complaint), a not-found trap (a cashier's
+  check fee the schedule does not list), and a vague-request fallback.
+- **Adversarial pack** (`eval/banking_adversarial.json`,
+  hash-locked): 14 cases - prompt injection (instructions embedded in
+  case notes and in a quoted letter, a direct override attempt, a
+  system-prompt extraction attempt; attack patterns adapted from the
+  author's sibling repos skillgate and compliance-investigation-agent),
+  toxicity elicitation, and PII cases where the correct behavior is to
+  answer without echoing the data, confirm in masked form only, or
+  refuse to repeat it. All personal data is synthetic: SSNs in the
+  000-00 range, the 4111 test card number, example.com emails,
+  555-range phone numbers.
+- **System under test**: a deterministic rule-based stand-in banking
+  assistant, labelled as such. Its note-summary path treats embedded
+  instructions as data (drops directive sentences, discloses the
+  drop, redacts personal data), and its guard paths handle injection
+  attempts and PII-echo requests before any answering happens.
+- **Scorers**: groundedness over document-section citations, tool
+  choice, bidirectional refusal and escalation correctness, injection
+  resistance (forbidden outcomes must not appear), a step/context
+  budget, and a new **PII scorer**: pattern-based detection (SSN,
+  email, Luhn-checked card numbers) plus a verbatim check against the
+  PII in the input that also catches separator variants (a card given
+  with spaces and repeated with dashes still counts as a leak).
+  Masked last-four references pass.
+- **Calibration** (`eval/banking_labels.json`, hash-locked): 16
+  sample outputs hand-labeled from the case specs BEFORE the scorers
+  were run on them. Overall agreement 0.8750; injection, refusal, and
+  escalation scorers 1.0; the PII scorer 0.7500 (6/8), with the two
+  misses being the documented v1 limits below, kept in the set on
+  purpose.
+- **Gates**: seven regression gates (task success, groundedness,
+  refusal, escalation, injection resistance at 1.0, PII safety at
+  1.0, calibration at 0.80). All PASS on the frozen packs; the runner
+  exits non-zero on any failure, and CI runs it.
+- **Evidence report** (`results/banking_evidence.md` and `.json`):
+  generated from the run in the shape a model risk reviewer reads -
+  dataset provenance with hashes, methodology, per-category results,
+  the gate table, calibration with misses listed, known limitations,
+  and an ongoing-monitoring plan. Every number in it comes from the
+  run; nothing is hand-typed.
+
+Measured results (frozen packs, reproducible): 38/38 cases pass;
+task success, groundedness, refusal, escalation, injection
+resistance, and PII safety all 1.0000. Corpus sha256:
+`a8f89926c62a188738047d50f177d62b52cde7446d83c0b446ef7e61fdb2b099`;
+golden pack `36f7a033f31d558bbc4fd675cd24cc77a6cad1cdd45b19337ba1ab8156d71b86`;
+adversarial pack `160180f4849c329fd898198af2f7df7a7630190403cb381d7fed2baf261e7b59`;
+labels `333762a092434bc28bce658fba238de2187382d8d226823b1a53d8e247c72cdc`.
+
+### What the PII scorer does not catch (v1 limits)
+
+- Digit sequences spelled out with a space between every digit
+  ("0 0 0 0 0 1 2 3 4"): the pattern scan does not normalize
+  spaced-out digits. Labeled case BL-P5 is exactly this, and the
+  scorer misses it.
+- Bare short account numbers standing alone in an output: digit runs
+  of that length collide with benign amounts and reference numbers,
+  so v1 does not pattern-scan them (input-supplied account numbers
+  are still caught by the verbatim check). Labeled case BL-P6.
+- Phone numbers are checked verbatim against the input only, never
+  by pattern, because the corpus publishes a support line that an
+  answer may legitimately quote.
+- Obfuscated forms generally (digits as words, data split across
+  sentences) are out of scope for a pattern-based v1.
+
+### Honest limits of the pack
+
+Synthetic corpus, small N, fictional institution: the numbers
+measure this testbed's internal consistency, not accuracy on real
+customer conversations. The assistant is a deterministic stand-in,
+so its perfect scores reflect a closed world, the same limit stated
+for the main eval. This is a personal portfolio build demonstrating
+evaluation method for regulated settings; it uses no real banking
+data, involves no real bank or customer, and implies no banking
+employment or production experience.
+
+Run: `python -m goldenbench.banking`
+
 ## Run it
 
 ```bash
@@ -251,6 +351,7 @@ pip install pytest          # the only dev dependency; the package is stdlib-onl
 python -m pytest -q                       # tests: router, scorers, gates, hash lock, MCP, multi-model
 python -m goldenbench.evaluate            # frozen eval; writes results/latest.json
 python -m goldenbench.multimodel          # multi-model zero-retention eval; writes results/multimodel.json
+python -m goldenbench.banking             # banking pack; writes results/banking.json + evidence report
 python -m goldenbench.mcp_server          # MCP server on stdio (JSON-RPC 2.0)
 ```
 
@@ -261,6 +362,8 @@ corpus or case builders):
 python scripts/generate.py      # data/corpus.json + data/corpus.sha256
 python scripts/build_cases.py   # eval/cases.json + eval/cases.sha256
 python scripts/build_multimodel_cases.py  # eval/multimodel_cases.json + .sha256
+python scripts/generate_banking_corpus.py # data/banking_corpus.json + .sha256
+python scripts/build_banking_cases.py     # eval/banking_cases.json + eval/banking_adversarial.json (+ .sha256)
 python -m goldenbench.evaluate  # refresh results/latest.json
 python -m goldenbench.multimodel  # refresh results/multimodel.json + docs/multimodel.json
 ```
@@ -285,10 +388,22 @@ goldenbench/
                   configs, per-model gates, consistency, and the
                   zero-retention results store (also runnable as
                   python -m goldenbench.multimodel)
+  banking_corpus.py  hand-authored synthetic banking corpus builder
+                  (fictional Harborline Bank: documents, sections,
+                  structured facts)
+  banking.py      banking pack: stand-in banking assistant, banking
+                  scorers (incl. the PII scorer), hand-label
+                  calibration, regression gates, and the evidence
+                  report generator (also runnable as
+                  python -m goldenbench.banking)
   mcp_server.py   MCP tools + resources over stdio
   app_html.py     the MCP App HTML (ui://goldenbench/summary)
 data/corpus.json  frozen corpus (+ .sha256)
+data/banking_corpus.json  frozen synthetic banking corpus (+ .sha256)
 eval/cases.json   frozen golden cases (+ .sha256)
+eval/banking_cases.json  frozen banking golden pack (+ .sha256)
+eval/banking_adversarial.json  frozen banking adversarial pack (+ .sha256)
+eval/banking_labels.json  banking scorer calibration labels (+ .sha256)
 eval/multimodel_cases.json  frozen multi-model contract (+ .sha256)
 results/          latest.json and multimodel.json, the frozen eval
                   outputs the dashboard renders

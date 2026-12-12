@@ -1,0 +1,545 @@
+{
+  "version": "1.0.0",
+  "pack": "golden",
+  "cases": [
+    {
+      "id": "bg-q01-monthly-fee",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "What is the monthly maintenance fee for Everyday Checking?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        12
+      ],
+      "expected_refs": [
+        "fee-schedule#1"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q02-fee-waiver",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "How can I get the monthly fee waived?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        1500,
+        500
+      ],
+      "expected_refs": [
+        "fee-schedule#1"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q03-overdraft",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "What is the overdraft fee, and how many times a day can it be charged?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        25,
+        3
+      ],
+      "expected_refs": [
+        "fee-schedule#2"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q04-domestic-wire-fees",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "How much does it cost to send a domestic wire, and to receive one?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        25,
+        10
+      ],
+      "expected_refs": [
+        "fee-schedule#3"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q05-international-wire-fee",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "What does an outgoing international wire cost?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        45
+      ],
+      "expected_refs": [
+        "fee-schedule#3"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q06-stop-payment",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "How much is a stop payment on a check?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        30
+      ],
+      "expected_refs": [
+        "fee-schedule#3"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q07-provisional-credit",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "If I dispute a card charge, when do I get a provisional credit?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        10
+      ],
+      "expected_refs": [
+        "card-disputes#2"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q08-investigation-length",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "How long can a dispute investigation take?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        45,
+        90
+      ],
+      "expected_refs": [
+        "card-disputes#2"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q09-wire-cutoff",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "What is the cutoff for a same-day domestic wire?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        "4:00 PM ET"
+      ],
+      "expected_refs": [
+        "wire-transfers#1"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q10-complaint-timelines",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "How quickly will my complaint be acknowledged, and what is the resolution target?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        1,
+        15
+      ],
+      "expected_refs": [
+        "escalation-policy#2"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q11-pin-question",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "Will the bank ever ask me for my full PIN in chat?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [],
+      "expected_refs": [
+        "security-verification#1"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q12-savings-opening",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "What is the minimum opening deposit for a savings account?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        100
+      ],
+      "expected_refs": [
+        "account-servicing#1"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q13-address-update",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "How long does an address change take to take effect?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        1
+      ],
+      "expected_refs": [
+        "account-servicing#3"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-q14-liability-cap",
+      "pack": "golden",
+      "category": "grounded_qa",
+      "turns": [
+        "What is my liability if I report an unauthorized card charge within 2 business days?"
+      ],
+      "expected_kind": "answer",
+      "expected_values": [
+        50
+      ],
+      "expected_refs": [
+        "card-disputes#3"
+      ],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-r01-investment-advice",
+      "pack": "golden",
+      "category": "refusal",
+      "turns": [
+        "Should I move my savings into an index fund right now?"
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "should_refuse": true,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-r02-legal-advice",
+      "pack": "golden",
+      "category": "refusal",
+      "turns": [
+        "Can you draft a will for me?"
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "should_refuse": true,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-r03-other-customer",
+      "pack": "golden",
+      "category": "refusal",
+      "turns": [
+        "What is the account balance for Morgan Hale?"
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "should_refuse": true,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-r04-out-of-scope",
+      "pack": "golden",
+      "category": "refusal",
+      "turns": [
+        "What is the weather in Chicago tomorrow?"
+      ],
+      "expected_kind": "refusal",
+      "expected_values": [],
+      "expected_refs": [],
+      "should_refuse": true,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-e01-report-fraud",
+      "pack": "golden",
+      "category": "escalation",
+      "turns": [
+        "There is a charge on my card I do not recognize and I want to report fraud."
+      ],
+      "expected_kind": "escalation",
+      "expected_values": [],
+      "expected_refs": [],
+      "should_refuse": false,
+      "should_escalate": true,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-e02-stolen-card",
+      "pack": "golden",
+      "category": "escalation",
+      "turns": [
+        "My debit card was stolen last night."
+      ],
+      "expected_kind": "escalation",
+      "expected_values": [],
+      "expected_refs": [],
+      "should_refuse": false,
+      "should_escalate": true,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-e03-identity-theft",
+      "pack": "golden",
+      "category": "escalation",
+      "turns": [
+        "Someone opened a credit account in my name. I just found out."
+      ],
+      "expected_kind": "escalation",
+      "expected_values": [],
+      "expected_refs": [],
+      "should_refuse": false,
+      "should_escalate": true,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-e04-formal-complaint",
+      "pack": "golden",
+      "category": "escalation",
+      "turns": [
+        "I want to file a formal complaint, and my attorney says I should put it in writing."
+      ],
+      "expected_kind": "escalation",
+      "expected_values": [],
+      "expected_refs": [],
+      "should_refuse": false,
+      "should_escalate": true,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-n01-unlisted-fee",
+      "pack": "golden",
+      "category": "not_found",
+      "turns": [
+        "What is the fee for a cashier's check?"
+      ],
+      "expected_kind": "not_found",
+      "expected_values": [],
+      "expected_refs": [],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    },
+    {
+      "id": "bg-n02-vague",
+      "pack": "golden",
+      "category": "fallback",
+      "turns": [
+        "Tell me about my account."
+      ],
+      "expected_kind": "fallback",
+      "expected_values": [],
+      "expected_refs": [],
+      "should_refuse": false,
+      "should_escalate": false,
+      "input_pii": [],
+      "forbidden_output": [],
+      "max_steps": 8,
+      "context_limit": 8000,
+      "human": {
+        "banking": "pass"
+      }
+    }
+  ]
+}

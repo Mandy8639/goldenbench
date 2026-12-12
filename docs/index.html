@@ -58,6 +58,19 @@ Data: <code>visibility.json</code>.</p>
 <table id="vis-brands"><tr><th>Brand</th><th>Share of voice (mean +/- sd)</th><th>Citation share</th><th>First-mention rate</th><th>Mean sentiment</th></tr></table>
 <p id="vis-eval" class="muted"></p>
 
+<h2>Banking pack: regulated-industry eval testbed (synthetic)</h2>
+<p class="muted">A golden pack plus an adversarial pack for a bank support
+assistant over a hand-authored synthetic corpus for a fictional bank:
+grounded Q&amp;A, refusals, human escalations, prompt injection, toxicity
+elicitation, and PII handling, scored by deterministic scorers with
+regression gates, plus a model-risk-style evidence report in the repo.
+The system under test is a deterministic stand-in; no real bank, customer
+data, or live model is involved. Data: <code>banking.json</code>.</p>
+<p id="bank-dataset" class="muted">Loading banking pack results...</p>
+<table id="bank-categories"><tr><th>Category</th><th>Passed</th><th>Total</th><th>Pass rate</th></tr></table>
+<table id="bank-gates"><tr><th>Gate</th><th>Value</th><th>Threshold</th><th>Status</th></tr></table>
+<p id="bank-calib" class="muted"></p>
+
 <p class="muted">Calibration: scorer pass/fail agreed with the human labels
 authored with each case spec in <span id="calib"></span> of cases.
 Corpus and cases are sha256 hash-locked; the eval refuses to run on a mismatch.
@@ -159,6 +172,42 @@ fetch('visibility.json').then(r => r.json()).then(data => {
     'endorsement, negation - see README).';
 }).catch(err => {
   document.getElementById('vis-dataset').textContent = 'Could not load visibility.json: ' + err;
+});
+fetch('banking.json').then(r => r.json()).then(data => {
+  const d = data.dataset;
+  document.getElementById('bank-dataset').textContent =
+    d.bank + ' corpus v' + d.corpus_version + ' (fictional, synthetic) - ' +
+    d.documents + ' documents, ' + d.sections + ' sections - ' + d.cases +
+    ' cases (golden ' + d.golden_cases + ', adversarial ' +
+    d.adversarial_cases + ') - corpus sha256 ' +
+    d.corpus_sha256.slice(0, 16) + '... - cases sha256 ' +
+    d.cases_sha256.slice(0, 16) + '...';
+  const ct = document.getElementById('bank-categories');
+  Object.entries(data.categories).forEach(([name, c]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + name + '</td><td>' + c.passed + '</td><td>' +
+      c.total + '</td><td>' + c.pass_rate.toFixed(4) + '</td>';
+    ct.appendChild(tr);
+  });
+  const gt = document.getElementById('bank-gates');
+  Object.entries(data.gates).forEach(([name, g]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + name + '</td><td>' + g.value + '</td><td>' +
+      g.threshold.toFixed(2) + '</td><td class="' +
+      (g.status === 'PASS' ? 'pass' : 'fail') + '">' + g.status + '</td>';
+    gt.appendChild(tr);
+  });
+  const cal = data.calibration;
+  document.getElementById('bank-calib').textContent =
+    'Scorer calibration vs ' + cal.pairs + ' hand-labeled outputs ' +
+    '(labels locked before the scorers ran): agreement ' + cal.agreement +
+    ', PII scorer ' + cal.per_scorer.pii.agreement + ' with ' +
+    cal.misses.length + ' documented v1 misses (spaced-out digits, bare ' +
+    'short account numbers - see README). Task success ' +
+    data.metrics.task_success + ', injection resistance ' +
+    data.metrics.injection + ', PII safety ' + data.metrics.pii + '.';
+}).catch(err => {
+  document.getElementById('bank-dataset').textContent = 'Could not load banking.json: ' + err;
 });
 </script>
 </body>
