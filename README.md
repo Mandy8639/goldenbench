@@ -199,6 +199,50 @@ Hash lock for the multi-model contract:
   set; the method (freeze, hash-lock, score per model, gate per
   model, retain nothing) is the claim, not the scale.
 
+## Answer-engine visibility probe
+
+A second mode (`goldenbench/visibility.py`), built for a Forward
+Deployed Engineer application at Profound: how visible is a brand
+inside AI answer engines, measured the way this repo measures
+everything else - frozen inputs, deterministic scoring, honest limits.
+
+- **Battery** (`eval/visibility_battery.json`, hash-locked): 12 buyer
+  prompts for the project-management category, 5 tracked brands, 3
+  seeded simulated answer engines with different styles and brand
+  affinities. Each prompt runs 4 times per engine (144 answers),
+  because answer engines are non-deterministic: every metric is a
+  distribution across runs (mean and spread), never a single pass.
+  Regenerating the dataset from the seed is byte-identical (sha256
+  recorded in the results).
+- **Extractor** (rule-based, deterministic): brand mentions via
+  alias matching with citation spans masked out first, cited source
+  domains, and per-mention sentiment from a sentence-window lexicon.
+  The definitions matter: a brand named in prose is a mention; a
+  domain in a Sources line, or carrying a scheme or path, is a
+  citation - so "Monday.com is popular" is a mention, and a Sources
+  line naming monday.com is a citation, never the reverse.
+- **Hand-labeled eval** (`eval/visibility_labels.json`, hash-locked):
+  24 answers labeled by a human reader before the extractor was
+  written. Mention precision/recall 1.0/1.0, citation precision/recall
+  1.0/1.0, sentiment agreement 0.9091 over 44 mentions. The four
+  misses are the documented v1 limits, left in on purpose: evaluative
+  words bleed across brands sharing a sentence (x2), an implicit
+  endorsement with no evaluative word reads neutral, and a negated
+  superlative ("not the easiest") reads positive - v1 has no negation
+  handling and no within-sentence attribution.
+- **Outputs**: per-brand share-of-voice, citation share, first-mention
+  rate, and mean sentiment in `results/visibility.json`, plus a
+  section on the live dashboard fed by `docs/visibility.json`.
+- **Honest limits**: the engines are simulated and the answers
+  synthetic, so the visibility numbers describe the probe, not any
+  real answer engine or the real brands named; an optional live mode
+  was deliberately not built, because a frozen, reproducible eval was
+  the point. Sentiment is lexicon v1 (see misses above). This is a
+  personal build demonstrating method; it is not Profound's product
+  and implies no experience with it.
+
+Run: `python -m goldenbench.visibility`
+
 ## Run it
 
 ```bash

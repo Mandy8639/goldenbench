@@ -46,6 +46,18 @@ Data: <code>multimodel.json</code>.</p>
 <p id="mm-consistency" class="muted"></p>
 <p id="mm-retention" class="muted"></p>
 
+<h2>Answer-engine visibility probe (simulated engines)</h2>
+<p class="muted">A frozen battery of buyer prompts for one category, run
+repeatedly against seeded simulated answer engines, because real answer
+engines are non-deterministic: visibility is a distribution across runs,
+not a single pass. A rule-based extractor pulls brand mentions, cited
+domains, and per-mention sentiment from the answers. Simulated engines
+and synthetic answers only; no live answer engine was called.
+Data: <code>visibility.json</code>.</p>
+<p id="vis-dataset" class="muted">Loading visibility results...</p>
+<table id="vis-brands"><tr><th>Brand</th><th>Share of voice (mean +/- sd)</th><th>Citation share</th><th>First-mention rate</th><th>Mean sentiment</th></tr></table>
+<p id="vis-eval" class="muted"></p>
+
 <p class="muted">Calibration: scorer pass/fail agreed with the human labels
 authored with each case spec in <span id="calib"></span> of cases.
 Corpus and cases are sha256 hash-locked; the eval refuses to run on a mismatch.
@@ -120,6 +132,33 @@ fetch('multimodel.json').then(r => r.json()).then(data => {
     '. Stored fields only: ' + data.zero_retention.stored_fields.join(', ') + '.';
 }).catch(err => {
   document.getElementById('mm-dataset').textContent = 'Could not load multimodel.json: ' + err;
+});
+fetch('visibility.json').then(r => r.json()).then(data => {
+  const d = data.dataset;
+  document.getElementById('vis-dataset').textContent =
+    'Category: ' + d.category + ' - ' + d.prompts + ' prompts x ' +
+    d.engines.length + ' simulated engines x ' + d.runs_per_prompt + ' runs = ' +
+    d.answers_generated + ' answers - dataset sha256 ' + d.dataset_sha256.slice(0, 16) +
+    '... - regeneration byte-identical: ' + d.regeneration_byte_identical;
+  const vt = document.getElementById('vis-brands');
+  Object.entries(data.brands).forEach(([name, b]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + name + '</td><td>' + b.share_of_voice_mean.toFixed(4) +
+      ' +/- ' + b.share_of_voice_sd.toFixed(4) + '</td><td>' +
+      b.citation_share_mean.toFixed(4) + '</td><td>' + b.first_mention_rate.toFixed(4) +
+      '</td><td>' + b.mean_sentiment.toFixed(4) + '</td>';
+    vt.appendChild(tr);
+  });
+  const le = data.label_eval;
+  document.getElementById('vis-eval').textContent =
+    'Extractor vs ' + le.labeled_answers + ' hand-labeled answers: mention precision/recall ' +
+    le.mention_precision + '/' + le.mention_recall + ', citation precision/recall ' +
+    le.citation_precision + '/' + le.citation_recall + ', sentiment agreement ' +
+    le.sentiment_agreement + ' over ' + le.sentiment_cases + ' mentions (' +
+    le.sentiment_misses.length + ' known misses: shared-sentence bleed, implicit ' +
+    'endorsement, negation - see README).';
+}).catch(err => {
+  document.getElementById('vis-dataset').textContent = 'Could not load visibility.json: ' + err;
 });
 </script>
 </body>

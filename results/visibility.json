@@ -1,0 +1,105 @@
+{
+ "brands": {
+  "Asana": {
+   "citation_share_mean": 0.0961,
+   "citation_share_sd": 0.1806,
+   "first_mention_rate": 0.2292,
+   "mean_sentiment": 0.3511,
+   "mean_sentiment_sd": 0.7396,
+   "share_of_voice_mean": 0.1956,
+   "share_of_voice_sd": 0.1556
+  },
+  "ClickUp": {
+   "citation_share_mean": 0.0949,
+   "citation_share_sd": 0.1818,
+   "first_mention_rate": 0.1528,
+   "mean_sentiment": 0.4327,
+   "mean_sentiment_sd": 0.7566,
+   "share_of_voice_mean": 0.2216,
+   "share_of_voice_sd": 0.1537
+  },
+  "Monday.com": {
+   "citation_share_mean": 0.0752,
+   "citation_share_sd": 0.1606,
+   "first_mention_rate": 0.1875,
+   "mean_sentiment": 0.3895,
+   "mean_sentiment_sd": 0.8117,
+   "share_of_voice_mean": 0.1973,
+   "share_of_voice_sd": 0.1539
+  },
+  "Notion": {
+   "citation_share_mean": 0.1007,
+   "citation_share_sd": 0.1792,
+   "first_mention_rate": 0.2083,
+   "mean_sentiment": 0.36,
+   "mean_sentiment_sd": 0.794,
+   "share_of_voice_mean": 0.2176,
+   "share_of_voice_sd": 0.1619
+  },
+  "Smartsheet": {
+   "citation_share_mean": 0.0822,
+   "citation_share_sd": 0.1712,
+   "first_mention_rate": 0.2222,
+   "mean_sentiment": 0.4634,
+   "mean_sentiment_sd": 0.7358,
+   "share_of_voice_mean": 0.1678,
+   "share_of_voice_sd": 0.1583
+  }
+ },
+ "dataset": {
+  "answers_generated": 144,
+  "battery_sha256": "f318f2e0f1ec0e73faf716bc262d695a3b79913d5d931d926c17747ab52365f5",
+  "category": "project management software",
+  "dataset_sha256": "e99f2ba84b79f5171293a5491a1ad677bf0e2a54e0450d2d9df23390401e349a",
+  "engines": [
+   "atlas",
+   "beacon",
+   "compass"
+  ],
+  "labels_sha256": "25ea491b414aa27bfeb927b0e2539300f85bc135fa8dec6360db22d727dd85c3",
+  "prompts": 12,
+  "regeneration_byte_identical": true,
+  "runs_per_prompt": 4
+ },
+ "generator_consistency": {
+  "answers": 144,
+  "mention_sentiment_pair_agreement": 0.9979
+ },
+ "label_eval": {
+  "citation_precision": 1.0,
+  "citation_recall": 1.0,
+  "labeled_answers": 24,
+  "mention_precision": 1.0,
+  "mention_recall": 1.0,
+  "sentiment_agreement": 0.9091,
+  "sentiment_cases": 44,
+  "sentiment_misses": [
+   {
+    "brand": "Asana",
+    "extracted": "positive",
+    "id": "L04",
+    "labeled": "neutral"
+   },
+   {
+    "brand": "Asana",
+    "extracted": "positive",
+    "id": "L07",
+    "labeled": "neutral"
+   },
+   {
+    "brand": "ClickUp",
+    "extracted": "neutral",
+    "id": "L15",
+    "labeled": "positive"
+   },
+   {
+    "brand": "Asana",
+    "extracted": "positive",
+    "id": "L22",
+    "labeled": "negative"
+   }
+  ]
+ },
+ "mode": "visibility-probe",
+ "note": "Simulated answer engines (seeded, deterministic). Visibility numbers describe the probe on synthetic answers, not any real answer engine. Extraction is rule-based v1: sentence-window lexicon sentiment, no negation handling."
+}
