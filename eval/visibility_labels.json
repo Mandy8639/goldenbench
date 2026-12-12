@@ -1,0 +1,370 @@
+{
+ "answers": [
+  {
+   "citations": [
+    "asana.com",
+    "g2.com"
+   ],
+   "id": "L01",
+   "mentions": [
+    {
+     "brand": "Asana",
+     "sentiment": "positive"
+    },
+    {
+     "brand": "Monday.com",
+     "sentiment": "negative"
+    }
+   ],
+   "text": "Asana is a strong pick for remote teams thanks to its clear task views and reliable automations. Monday.com is also popular, though its pricing can climb quickly as seats are added. Sources: asana.com, g2.com"
+  },
+  {
+   "citations": [],
+   "id": "L02",
+   "mentions": [
+    {
+     "brand": "ClickUp",
+     "sentiment": "positive"
+    }
+   ],
+   "text": "For marketing teams, ClickUp stands out for its flexible views and generous free tier."
+  },
+  {
+   "citations": [],
+   "id": "L03",
+   "mentions": [
+    {
+     "brand": "Notion",
+     "sentiment": "negative"
+    },
+    {
+     "brand": "Smartsheet",
+     "sentiment": "positive"
+    }
+   ],
+   "text": "Notion works as a lightweight tracker, but many teams find its project features limited. Dedicated tools like Smartsheet excel at spreadsheet-style planning."
+  },
+  {
+   "citations": [
+    "smartsheet.com",
+    "asana.com",
+    "forbes.com"
+   ],
+   "id": "L04",
+   "mentions": [
+    {
+     "brand": "Smartsheet",
+     "sentiment": "positive"
+    },
+    {
+     "brand": "Asana",
+     "sentiment": "neutral"
+    }
+   ],
+   "text": "If reporting matters most, Smartsheet is the safest enterprise choice, with Asana a close second for its portfolio dashboards. Sources: smartsheet.com, asana.com, forbes.com"
+  },
+  {
+   "citations": [],
+   "id": "L05",
+   "mentions": [
+    {
+     "brand": "Monday.com",
+     "sentiment": "positive"
+    }
+   ],
+   "text": "Monday.com's visual boards make onboarding easy, and new users consistently praise how intuitive it feels."
+  },
+  {
+   "citations": [],
+   "id": "L06",
+   "mentions": [
+    {
+     "brand": "ClickUp",
+     "sentiment": "negative"
+    }
+   ],
+   "text": "ClickUp packs in features, but the interface can feel cluttered and slow, and smaller teams often find it overwhelming."
+  },
+  {
+   "citations": [
+    "smartsheet.com"
+   ],
+   "id": "L07",
+   "mentions": [
+    {
+     "brand": "Smartsheet",
+     "sentiment": "positive"
+    },
+    {
+     "brand": "Asana",
+     "sentiment": "neutral"
+    },
+    {
+     "brand": "Smartsheet",
+     "sentiment": "positive"
+    }
+   ],
+   "text": "For Gantt charts, Smartsheet is the standout choice. Asana's timeline view is decent, though serious planners usually prefer Smartsheet for its excellent Gantt features. Sources: smartsheet.com"
+  },
+  {
+   "citations": [],
+   "id": "L08",
+   "mentions": [
+    {
+     "brand": "Notion",
+     "sentiment": "positive"
+    },
+    {
+     "brand": "Asana",
+     "sentiment": "positive"
+    },
+    {
+     "brand": "Monday.com",
+     "sentiment": "positive"
+    }
+   ],
+   "text": "Notion is a fine notes app that many teams stretch into project tracking. For dedicated planning, Asana and Monday.com are stronger, more focused options."
+  },
+  {
+   "citations": [
+    "clickup.com",
+    "asana.com"
+   ],
+   "id": "L09",
+   "mentions": [
+    {
+     "brand": "ClickUp",
+     "sentiment": "positive"
+    },
+    {
+     "brand": "Asana",
+     "sentiment": "neutral"
+    },
+    {
+     "brand": "Smartsheet",
+     "sentiment": "neutral"
+    }
+   ],
+   "text": "On pricing, ClickUp's free plan is the most generous. Asana charges more per seat, and Smartsheet sits at the premium end. Sources: clickup.com, asana.com"
+  },
+  {
+   "citations": [],
+   "id": "L10",
+   "mentions": [
+    {
+     "brand": "Monday.com",
+     "sentiment": "positive"
+    },
+    {
+     "brand": "ClickUp",
+     "sentiment": "neutral"
+    }
+   ],
+   "text": "Monday integrates smoothly with Slack, and its notifications are excellent. ClickUp also offers a Slack integration."
+  },
+  {
+   "citations": [],
+   "id": "L11",
+   "mentions": [
+    {
+     "brand": "Asana",
+     "sentiment": "positive"
+    },
+    {
+     "brand": "Monday.com",
+     "sentiment": "positive"
+    }
+   ],
+   "text": "For agencies, Asana's client-facing project views and guest access make it a practical choice. Monday.com is another solid option with colorful status boards."
+  },
+  {
+   "citations": [],
+   "id": "L12",
+   "mentions": [
+    {
+     "brand": "Smartsheet",
+     "sentiment": "negative"
+    }
+   ],
+   "text": "Smartsheet is powerful but has a steep learning curve, and new admins often struggle with its formula syntax."
+  },
+  {
+   "citations": [
+    "notion.com",
+    "zapier.com"
+   ],
+   "id": "L13",
+   "mentions": [
+    {
+     "brand": "Notion",
+     "sentiment": "positive"
+    }
+   ],
+   "text": "Notion's templates make it easy to start, and its docs-first approach suits small teams. Sources: notion.com, zapier.com"
+  },
+  {
+   "citations": [],
+   "id": "L14",
+   "mentions": [
+    {
+     "brand": "Asana",
+     "sentiment": "neutral"
+    },
+    {
+     "brand": "ClickUp",
+     "sentiment": "neutral"
+    },
+    {
+     "brand": "Notion",
+     "sentiment": "neutral"
+    }
+   ],
+   "text": "There is no single winner: Asana suits structured workflows, ClickUp suits teams that want everything in one app, and Notion suits document-heavy teams."
+  },
+  {
+   "citations": [],
+   "id": "L15",
+   "mentions": [
+    {
+     "brand": "ClickUp",
+     "sentiment": "positive"
+    },
+    {
+     "brand": "Asana",
+     "sentiment": "neutral"
+    }
+   ],
+   "text": "Development teams often pick ClickUp for its sprint views and Git integrations, while Asana remains popular with cross-functional teams."
+  },
+  {
+   "citations": [],
+   "id": "L16",
+   "mentions": [
+    {
+     "brand": "Monday.com",
+     "sentiment": "negative"
+    }
+   ],
+   "text": "Monday.com is not the cheapest option, and its automations are capped on lower tiers, which frustrates growing teams."
+  },
+  {
+   "citations": [
+    "smartsheet.com",
+    "gartner.com"
+   ],
+   "id": "L17",
+   "mentions": [
+    {
+     "brand": "Smartsheet",
+     "sentiment": "positive"
+    }
+   ],
+   "text": "For enterprise reporting, finance teams trust Smartsheet for its audit trails and rollups. Sources: smartsheet.com, gartner.com"
+  },
+  {
+   "citations": [],
+   "id": "L18",
+   "mentions": [
+    {
+     "brand": "Asana",
+     "sentiment": "negative"
+    }
+   ],
+   "text": "Asana's free plan is limited to small teams, so growing companies usually upgrade quickly."
+  },
+  {
+   "citations": [],
+   "id": "L19",
+   "mentions": [
+    {
+     "brand": "ClickUp",
+     "sentiment": "neutral"
+    },
+    {
+     "brand": "Asana",
+     "sentiment": "neutral"
+    },
+    {
+     "brand": "Monday.com",
+     "sentiment": "neutral"
+    },
+    {
+     "brand": "Notion",
+     "sentiment": "neutral"
+    },
+    {
+     "brand": "Smartsheet",
+     "sentiment": "neutral"
+    }
+   ],
+   "text": "ClickUp, Asana, Monday.com, Notion and Smartsheet all offer free tiers of some kind."
+  },
+  {
+   "citations": [],
+   "id": "L20",
+   "mentions": [
+    {
+     "brand": "Notion",
+     "sentiment": "positive"
+    }
+   ],
+   "text": "If you want one tool for docs and tasks, Notion is the obvious pick, and its AI add-on keeps improving."
+  },
+  {
+   "citations": [],
+   "id": "L21",
+   "mentions": [
+    {
+     "brand": "Monday.com",
+     "sentiment": "positive"
+    }
+   ],
+   "text": "Agencies praise Monday.com for its client visibility. Its per-seat pricing is steep, though, which smaller agencies dislike."
+  },
+  {
+   "citations": [],
+   "id": "L22",
+   "mentions": [
+    {
+     "brand": "Asana",
+     "sentiment": "negative"
+    }
+   ],
+   "text": "Asana is not the easiest tool to learn, despite its clean design."
+  },
+  {
+   "citations": [
+    "asana.com",
+    "clickup.com",
+    "monday.com"
+   ],
+   "id": "L23",
+   "mentions": [],
+   "text": "Several tools publish comparison pages for this category. Sources: asana.com, clickup.com, monday.com"
+  },
+  {
+   "citations": [],
+   "id": "L24",
+   "mentions": [
+    {
+     "brand": "Smartsheet",
+     "sentiment": "neutral"
+    },
+    {
+     "brand": "Asana",
+     "sentiment": "neutral"
+    },
+    {
+     "brand": "Smartsheet",
+     "sentiment": "positive"
+    },
+    {
+     "brand": "Asana",
+     "sentiment": "positive"
+    }
+   ],
+   "text": "Smartsheet and Asana both handle portfolios. Smartsheet's reporting is widely praised. Asana's interface is friendlier."
+  }
+ ],
+ "note": "Hand-labeled by a human reader before the extractor was written. Labeling rules: a brand named in prose is a mention (one entry per occurrence, with the sentiment its own sentence expresses); a domain in a Sources line or URL is a citation, not a mention; pricing facts without evaluative words are neutral; popularity statements are neutral. L22 is a deliberate negation case and L15 a deliberate implicit-endorsement case; both are labeled with the true sentiment."
+}
