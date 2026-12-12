@@ -22,3 +22,5 @@ jobs:
         run: python -m goldenbench.multimodel
       - name: Run banking pack (hash-locked, gates must pass)
         run: python -m goldenbench.banking
+      - name: Run data quality pack (hash-locked, gates must pass)
+        run: python -m goldenbench.dataquality

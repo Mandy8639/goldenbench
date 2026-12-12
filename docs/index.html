@@ -70,6 +70,20 @@ data, or live model is involved. Data: <code>banking.json</code>.</p>
 <table id="bank-categories"><tr><th>Category</th><th>Passed</th><th>Total</th><th>Pass rate</th></tr></table>
 <table id="bank-gates"><tr><th>Gate</th><th>Value</th><th>Threshold</th><th>Status</th></tr></table>
 <p id="bank-calib" class="muted"></p>
+<h2>Data quality pack: contributor data quality for a lab benchmark (synthetic)</h2>
+<p class="muted">A fictional frontier lab commissioned a benchmark of
+expert-labeled items; this pack cleans the contributed labels before
+delivery. Each contributor is measured against hidden gold-seeded
+items, failing contributors are quarantined, every item is
+adjudicated from the surviving labels with provenance, and items the
+rules cannot resolve are flagged for expert review instead of being
+guessed. Planted contributor profiles make the quarantine scoreable
+for precision and recall. Synthetic data only; no real lab,
+benchmark, or contributor is involved. Data: <code>dataquality.json</code>.</p>
+<p id="dq-dataset" class="muted">Loading data quality pack results...</p>
+<table id="dq-contributors"><tr><th>Contributor</th><th>Labels</th><th>Gold accuracy</th><th>Mean agreement</th><th>Status</th></tr></table>
+<table id="dq-gates"><tr><th>Gate</th><th>Value</th><th>Threshold</th><th>Status</th></tr></table>
+<p id="dq-delivery" class="muted"></p>
 
 <p class="muted">Calibration: scorer pass/fail agreed with the human labels
 authored with each case spec in <span id="calib"></span> of cases.
@@ -208,6 +222,46 @@ fetch('banking.json').then(r => r.json()).then(data => {
     data.metrics.injection + ', PII safety ' + data.metrics.pii + '.';
 }).catch(err => {
   document.getElementById('bank-dataset').textContent = 'Could not load banking.json: ' + err;
+});
+fetch('dataquality.json').then(r => r.json()).then(data => {
+  const d = data.dataset;
+  document.getElementById('dq-dataset').textContent =
+    'Data quality corpus v' + d.version + ' - seed ' + d.seed + ' - ' +
+    d.items + ' items, ' + d.contributors + ' contributors, ' +
+    d.labels + ' labels, ' + d.gold_seeded_items + ' gold-seeded items' +
+    ' - corpus sha256 ' + d.corpus_sha256.slice(0, 16) +
+    '... - truth sha256 ' + d.truth_sha256.slice(0, 16) + '...';
+  const ct = document.getElementById('dq-contributors');
+  data.contributors.forEach(c => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + c.name + ' (' + c.id + ')</td><td>' +
+      c.labels + '</td><td>' + c.gold_accuracy.toFixed(4) + '</td><td>' +
+      c.mean_pairwise_agreement.toFixed(4) +
+      '</td><td class="' + (c.status === 'quarantined' ? 'fail' : 'pass') +
+      '">' + c.status + '</td>';
+    ct.appendChild(tr);
+  });
+  const gt = document.getElementById('dq-gates');
+  Object.entries(data.gates).forEach(([name, g]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + name + '</td><td>' + g.value + '</td><td>' +
+      g.threshold.toFixed(2) + '</td><td class="' +
+      (g.status === 'PASS' ? 'pass' : 'fail') + '">' + g.status + '</td>';
+    gt.appendChild(tr);
+  });
+  const dv = data.delivery, ag = data.agreement, q = data.quarantine;
+  document.getElementById('dq-delivery').textContent =
+    'Agreement: mean pairwise ' + ag.mean_pairwise_agreement +
+    ', pooled kappa ' + ag.pooled_kappa + '. Quarantine precision ' +
+    q.precision + ', recall ' + q.recall + ' against the planted bad ' +
+    'profiles. Delivery: raw majority accuracy ' +
+    dv.raw_majority_accuracy + ', cleaned accuracy ' +
+    dv.cleaned_accuracy + ' (' + dv.cleaned_accuracy_on_delivered +
+    ' on delivered items), coverage ' + dv.coverage + ', ' +
+    dv.needs_review + ' item flagged for expert review.';
+}).catch(err => {
+  document.getElementById('dq-dataset').textContent =
+    'Could not load dataquality.json: ' + err;
 });
 </script>
 </body>

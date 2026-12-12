@@ -1,0 +1,164 @@
+{
+  "version": "1.0.0",
+  "note": "Frozen truth for the data quality pack, authored with the corpus and hash-locked before the cleaning engine was written. Gold answers are correct by construction: each item generator computes its answer from the same parameters it prints in the stem.",
+  "gold": {
+    "DQ-001": 0,
+    "DQ-002": 0,
+    "DQ-003": 2,
+    "DQ-004": 2,
+    "DQ-005": 2,
+    "DQ-006": 3,
+    "DQ-007": 0,
+    "DQ-008": 3,
+    "DQ-009": 3,
+    "DQ-010": 2,
+    "DQ-011": 0,
+    "DQ-012": 2,
+    "DQ-013": 3,
+    "DQ-014": 0,
+    "DQ-015": 0,
+    "DQ-016": 1,
+    "DQ-017": 2,
+    "DQ-018": 1,
+    "DQ-019": 1,
+    "DQ-020": 2,
+    "DQ-021": 2,
+    "DQ-022": 3,
+    "DQ-023": 2,
+    "DQ-024": 2,
+    "DQ-025": 1,
+    "DQ-026": 2,
+    "DQ-027": 1,
+    "DQ-028": 2,
+    "DQ-029": 2,
+    "DQ-030": 0,
+    "DQ-031": 0,
+    "DQ-032": 1,
+    "DQ-033": 1,
+    "DQ-034": 3,
+    "DQ-035": 3,
+    "DQ-036": 2,
+    "DQ-037": 2,
+    "DQ-038": 2,
+    "DQ-039": 1,
+    "DQ-040": 3,
+    "DQ-041": 1,
+    "DQ-042": 1,
+    "DQ-043": 1,
+    "DQ-044": 3,
+    "DQ-045": 1,
+    "DQ-046": 0,
+    "DQ-047": 0,
+    "DQ-048": 3,
+    "DQ-049": 3,
+    "DQ-050": 2,
+    "DQ-051": 2,
+    "DQ-052": 3,
+    "DQ-053": 1,
+    "DQ-054": 1,
+    "DQ-055": 3,
+    "DQ-056": 1,
+    "DQ-057": 0,
+    "DQ-058": 1,
+    "DQ-059": 0,
+    "DQ-060": 1
+  },
+  "gold_seeded_item_ids": [
+    "DQ-001",
+    "DQ-003",
+    "DQ-005",
+    "DQ-007",
+    "DQ-009",
+    "DQ-011",
+    "DQ-013",
+    "DQ-015",
+    "DQ-017",
+    "DQ-019",
+    "DQ-021",
+    "DQ-023",
+    "DQ-025",
+    "DQ-027",
+    "DQ-029",
+    "DQ-031",
+    "DQ-033",
+    "DQ-035",
+    "DQ-037",
+    "DQ-039",
+    "DQ-041",
+    "DQ-043",
+    "DQ-045",
+    "DQ-047",
+    "DQ-049",
+    "DQ-051",
+    "DQ-053",
+    "DQ-055",
+    "DQ-057",
+    "DQ-059"
+  ],
+  "planted_profiles": {
+    "C01": {
+      "planted_class": "reliable",
+      "planted_accuracy": 0.95,
+      "planted_behavior": "answers correctly with the planted probability; errors are uniform over distractors"
+    },
+    "C02": {
+      "planted_class": "reliable",
+      "planted_accuracy": 0.94,
+      "planted_behavior": "answers correctly with the planted probability; errors are uniform over distractors"
+    },
+    "C03": {
+      "planted_class": "careless",
+      "planted_accuracy": 0.78,
+      "planted_behavior": "answers correctly with the planted probability; errors favor the distractor next to the correct option"
+    },
+    "C04": {
+      "planted_class": "reliable",
+      "planted_accuracy": 0.93,
+      "planted_behavior": "answers correctly with the planted probability; errors are uniform over distractors"
+    },
+    "C05": {
+      "planted_class": "reliable",
+      "planted_accuracy": 0.95,
+      "planted_behavior": "answers correctly with the planted probability; errors are uniform over distractors"
+    },
+    "C06": {
+      "planted_class": "random",
+      "planted_accuracy": 0.25,
+      "planted_behavior": "labels uniformly at random over the four options"
+    },
+    "C07": {
+      "planted_class": "reliable",
+      "planted_accuracy": 0.92,
+      "planted_behavior": "answers correctly with the planted probability; errors are uniform over distractors"
+    },
+    "C08": {
+      "planted_class": "reliable",
+      "planted_accuracy": 0.94,
+      "planted_behavior": "answers correctly with the planted probability; errors are uniform over distractors"
+    },
+    "C09": {
+      "planted_class": "careless",
+      "planted_accuracy": 0.76,
+      "planted_behavior": "answers correctly with the planted probability; errors favor the distractor next to the correct option"
+    },
+    "C10": {
+      "planted_class": "reliable",
+      "planted_accuracy": 0.93,
+      "planted_behavior": "answers correctly with the planted probability; errors are uniform over distractors"
+    },
+    "C11": {
+      "planted_class": "spammer",
+      "planted_accuracy": 0.25,
+      "planted_behavior": "always picks the first listed option"
+    },
+    "C12": {
+      "planted_class": "reliable",
+      "planted_accuracy": 0.92,
+      "planted_behavior": "answers correctly with the planted probability; errors are uniform over distractors"
+    }
+  },
+  "planted_bad_ids": [
+    "C06",
+    "C11"
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "report_type": "delivery-evidence",
+  "title": "Data quality pack delivery evidence report",
+  "system_under_test": {
+    "name": "goldenbench data quality pipeline (deterministic)",
+    "kind": "rule-based deterministic pipeline, no live model",
+    "dataset": "dataquality corpus v1.0.0 (fictional lab, synthetic contributors, planted profiles)"
+  },
+  "intended_use": "Delivery evidence for a lab benchmark built from expert contributor labels: how contributors were measured, who was quarantined and why, how every delivered label was adjudicated, what was held back for expert review, and how much the cleaning improved on the raw majority vote, all measured against a frozen truth the cleaning rules could not see except through the gold-seeded items.",
+  "dataset_provenance": {
+    "corpus_file": "data/dataquality_corpus.json",
+    "corpus_sha256": "059f2e8b10b5a6fb3c206828b41d09f366ce63cc55b1c28596b66ed0912de454",
+    "truth_file": "eval/dataquality_truth.json",
+    "truth_sha256": "2294752ad9034014fc20b35e2b93c99372f3c6d93a086244c4389f5ccb97edf8",
+    "items": 60,
+    "contributors": 12,
+    "labels": 240,
+    "gold_seeded_items": 30,
+    "synthetic_statement": "All items, contributors, and labels are invented and generated deterministically from seed 20261281. Item answers are correct by construction: each generator computes the answer from the same parameters it prints in the stem. Contributor names are invented first names with a last initial.",
+    "truth_ordering": "The corpus and the truth file were committed before the cleaning engine, so the rules in goldenbench/dataquality.py were written against a frozen target. Both files are sha256 hash-locked; the runner refuses to run on a mismatch."
+  },
+  "methodology": [
+    "Contributor gold accuracy: each contributor's labels on the 30 gold-seeded items are compared with gold. This is the only cleaning input that uses gold answers.",
+    "Agreement: mean pairwise agreement over contributor pairs sharing at least one item, plus a pooled Cohen's kappa over the same pair observations using the pooled label marginals as the chance term.",
+    "Quarantine: gold accuracy below 0.60, or one option making up at least 90 percent of a contributor's labels. Quarantined labels are excluded from adjudication and the exclusion is recorded per item.",
+    "Adjudication: majority vote among surviving contributors. A tie, or a winner under 60 percent of the surviving labels, delivers no label and flags the item for expert review.",
+    "Delivery scoring: raw majority (all contributors, ties by roster order) and the cleaned delivery are both scored against the full gold truth. Quarantine quality is scored as precision and recall against the planted bad profiles in the truth file."
+  ],
+  "results": {
+    "contributors": [
+      {
+        "id": "C01",
+        "name": "Amara O.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 1.0,
+        "mean_pairwise_agreement": 0.8611,
+        "max_option_share": 0.3,
+        "status": "active",
+        "quarantine_reasons": []
+      },
+      {
+        "id": "C02",
+        "name": "Ben K.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 1.0,
+        "mean_pairwise_agreement": 0.8778,
+        "max_option_share": 0.4,
+        "status": "active",
+        "quarantine_reasons": []
+      },
+      {
+        "id": "C03",
+        "name": "Dana P.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 0.8,
+        "mean_pairwise_agreement": 0.7333,
+        "max_option_share": 0.35,
+        "status": "active",
+        "quarantine_reasons": []
+      },
+      {
+        "id": "C04",
+        "name": "Priya S.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 0.9,
+        "mean_pairwise_agreement": 0.7333,
+        "max_option_share": 0.35,
+        "status": "active",
+        "quarantine_reasons": []
+      },
+      {
+        "id": "C05",
+        "name": "Tomas R.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 1.0,
+        "mean_pairwise_agreement": 0.6556,
+        "max_option_share": 0.5,
+        "status": "active",
+        "quarantine_reasons": []
+      },
+      {
+        "id": "C06",
+        "name": "Omar F.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 0.3,
+        "mean_pairwise_agreement": 0.3056,
+        "max_option_share": 0.3,
+        "status": "quarantined",
+        "quarantine_reasons": [
+          "gold_accuracy_below_threshold"
+        ]
+      },
+      {
+        "id": "C07",
+        "name": "Ingrid L.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 0.9,
+        "mean_pairwise_agreement": 0.6833,
+        "max_option_share": 0.35,
+        "status": "active",
+        "quarantine_reasons": []
+      },
+      {
+        "id": "C08",
+        "name": "Marcus W.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 0.8,
+        "mean_pairwise_agreement": 0.5889,
+        "max_option_share": 0.5,
+        "status": "active",
+        "quarantine_reasons": []
+      },
+      {
+        "id": "C09",
+        "name": "Ruth G.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 0.7,
+        "mean_pairwise_agreement": 0.5889,
+        "max_option_share": 0.35,
+        "status": "active",
+        "quarantine_reasons": []
+      },
+      {
+        "id": "C10",
+        "name": "Sofia D.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 1.0,
+        "mean_pairwise_agreement": 0.7444,
+        "max_option_share": 0.35,
+        "status": "active",
+        "quarantine_reasons": []
+      },
+      {
+        "id": "C11",
+        "name": "Kyle B.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 0.4,
+        "mean_pairwise_agreement": 0.3,
+        "max_option_share": 1.0,
+        "status": "quarantined",
+        "quarantine_reasons": [
+          "gold_accuracy_below_threshold",
+          "degenerate_label_distribution"
+        ]
+      },
+      {
+        "id": "C12",
+        "name": "Kenji T.",
+        "labels": 20,
+        "gold_items": 10,
+        "gold_accuracy": 0.9,
+        "mean_pairwise_agreement": 0.7056,
+        "max_option_share": 0.35,
+        "status": "active",
+        "quarantine_reasons": []
+      }
+    ],
+    "agreement": {
+      "mean_pairwise_agreement": 0.6481,
+      "pooled_kappa": 0.5195,
+      "observed_agreement": 0.6417,
+      "expected_agreement": 0.2543,
+      "pairs_compared": 36,
+      "pair_observations": 360
+    },
+    "quarantine": {
+      "planted_bad_ids": [
+        "C06",
+        "C11"
+      ],
+      "quarantined_ids": [
+        "C06",
+        "C11"
+      ],
+      "true_positives": 2,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "delivery": {
+      "items": 60,
+      "delivered": 59,
+      "needs_review": 1,
+      "coverage": 0.9833,
+      "raw_majority_accuracy": 0.9167,
+      "cleaned_accuracy": 0.9833,
+      "cleaned_accuracy_on_delivered": 1.0,
+      "accuracy_improvement": 0.0667
+    },
+    "flag_counts": {
+      "low_agreement": 14,
+      "gold_conflict": 2,
+      "quarantine_changed_outcome": 4
+    },
+    "gates": {
+      "cleaned_accuracy": {
+        "value": 0.9833,
+        "threshold": 0.9,
+        "status": "PASS"
+      },
+      "accuracy_improvement": {
+        "value": 0.0667,
+        "threshold": 0.03,
+        "status": "PASS"
+      },
+      "quarantine_recall": {
+        "value": 1.0,
+        "threshold": 1.0,
+        "status": "PASS"
+      },
+      "quarantine_precision": {
+        "value": 1.0,
+        "threshold": 1.0,
+        "status": "PASS"
+      },
+      "coverage": {
+        "value": 0.9833,
+        "threshold": 0.85,
+        "status": "PASS"
+      },
+      "mean_pairwise_agreement": {
+        "value": 0.6481,
+        "threshold": 0.55,
+        "status": "PASS"
+      }
+    },
+    "gates_all_pass": true
+  },
+  "limitations": [
+    "Synthetic engagement, small N: 60 items and 12 invented contributors for a fictional lab. The numbers measure this pipeline against its planted truth, not accuracy on a real contributor pool.",
+    "Gold accuracy rests on 10 gold-seeded items per contributor. The planted profiles are far enough apart for that to separate them here; a real pool with profiles near the threshold would need more seeded gold per contributor.",
+    "The quarantine threshold (gold accuracy below 0.60) and the degenerate-distribution threshold (one option at 90 percent or more of a contributor's labels) are fixed v1 constants. The two planted careless contributors sit above the accuracy threshold and stay in the pool; their noise is handled by majority vote and review flags, at a visible cost in the delivery numbers.",
+    "Noise flags are heuristics. Low surviving agreement and gold-seeded majority conflicts flag items for a human; neither proves an item is noisy, and a confidently wrong consensus on a non-seeded item passes unflagged because there is no gold to conflict with.",
+    "The assignment rotation interleaves the planted profiles so no item draws more than one planted-bad labeler. The raw majority baseline is therefore stronger than a random assignment would make it, and the measured improvement is the conservative side of what the same cleaning would show on a stacked draw.",
+    "Cleaned accuracy counts review-flagged items as not correct. The pack also reports accuracy over delivered items only (1.0000) and coverage (0.9833); a reader who prefers the delivered-only reading can use those, but the gate uses the conservative number."
+  ],
+  "ongoing_monitoring": [
+    "Re-run the pack on every change to the corpus, the truth, or the cleaning rules; the hash locks make a stale or edited dataset fail loudly instead of silently changing the delivery numbers.",
+    "Track the gate table run over run: any gate moving from PASS to FAIL blocks delivery until the affected items and contributors are reviewed.",
+    "Rotate the gold-seeded subset each engagement and keep the planted profiles of any synthetic rehearsal separate from real contributor records, so calibration keeps measuring the pipeline and not the rehearsal.",
+    "Review the review-flagged items with a domain expert before delivery and record their resolutions as new gold, so the next run's truth covers the items the rules could not resolve.",
+    "If this pipeline were adopted for a live engagement, sample delivered items for expert re-labeling on a fixed cadence and report drift in gold accuracy per contributor, rather than treating the onboarding measurement as permanent. In this portfolio build there is no live engagement; the item is part of the method, not a claim about usage."
+  ],
+  "reproducibility": [
+    "python -m goldenbench.dataquality",
+    "python scripts/generate_dataquality_corpus.py",
+    "python -m pytest -q"
+  ]
+}
